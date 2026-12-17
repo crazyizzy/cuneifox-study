@@ -3343,6 +3343,24 @@ class LearningService:
         if covered:
             receipt["assessment_scope"] = COVERED_SOURCES
             receipt["coverage_missing"] = str(evidence["coverage"].get("missing") or "")[:500]
+        if receipt["final"] and receipt["result"] != "correct":
+            from cuneifox.local.feynman_feedback import analyze_feynman_feedback
+
+            coverage = evidence.get("coverage", {}) if isinstance(evidence, dict) else {}
+            facets = coverage.get("covered", []) if isinstance(coverage, dict) else []
+            if isinstance(facets, str):
+                facets = [facets]
+            if not isinstance(facets, list):
+                facets = []
+            diagnosis = analyze_feynman_feedback(
+                answer,
+                objective=kp.name,
+                covered=[str(item) for item in facets if str(item).strip()],
+            )
+            if diagnosis["weaknesses"]:
+                # Advisory diagnostics for the tutor. The semantic verdict
+                # remains the mastery gate; this only explains the shortfall.
+                receipt["feynman_feedback"] = diagnosis
         if not receipt["final"]:
             if session_id:
                 self._store.mutate(

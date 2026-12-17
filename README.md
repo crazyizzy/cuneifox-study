@@ -56,12 +56,36 @@ Mobile: [home](docs/screenshots/mobile-home.png) · [Cuneifox Core](docs/screens
   the pet) avoid model calls where they can. The Core page shows actual model
   usage (calls, tokens, generation time today and over 30 days) next to local
   savings; counters are stored in `data/user/settings/cuneifox-*.json`.
+- **Deterministic Feynman clarity feedback**: guided-mastery failures get a
+  local clarity diagnosis — too brief, missing objective/source terms, no
+  mechanism, no example, vague/hedging wording, repetition — and a 0–100
+  score. The diagnosis is included in the failed check and injected into the
+  tutor's next-step instruction, so it teaches the weak spot before asking
+  again. The semantic assessment still decides the mastery gate; the diagnosis
+  makes no extra model call. See `cuneifox/local/feynman_feedback.py`.
 - **Agent-native capabilities**: single-shot Tools and multi-stage
   Capabilities behind the CLI, WebSocket API and Python SDK. Built-ins include
   `chat`, `ask_questions`, `deep_solve`, `deep_question`, `deep_research`,
   `visualize`, `math_animator`, `mastery_path`, `immersive_reading`,
   `video_lesson` and `audio_overview`, with knowledge bases/RAG, notebooks,
   memory, partners and optional modules.
+
+## Measured
+
+Methods, environment and caveats are in
+[`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md). Highlights from 2026-12-17:
+
+- **DeepSeek Flash chat** (reasoning off, local UI, three short prompts):
+  median **1.18 s** to the visible answer, **180 tokens** per turn. One
+  web-grounded question took **13.66 s** and **388 tokens** with three sources.
+- **Deterministic Feynman clarity diagnostics**: **10,000** repeated runs
+  produced **0** differing outputs; median **0.06 ms** per run, no model call.
+- **Local math drills**: **2,100** generated drills across 7 families, with
+  **0** answer-check failures and **0** determinism mismatches.
+- **Mobile layout**: phone portrait sizes from 320×568 to 430×932 checked for
+  greeting clipping, overflow and composer overlap; the pet uses the mobile
+  header below 768px and is hidden at tablet widths where it would cover the
+  composer.
 
 ## Quick start
 

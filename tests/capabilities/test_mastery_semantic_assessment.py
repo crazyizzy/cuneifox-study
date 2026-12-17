@@ -360,6 +360,58 @@ async def test_qualitative_grades_actual_explanation_not_passed_flag(service, mo
 
 
 @pytest.mark.asyncio
+async def test_failing_feynman_explanation_injects_deterministic_weak_spots(service, monkeypatch):
+    import json
+
+    from cuneifox.capabilities.mastery import tools
+    from cuneifox.learning import semantic_assessment as semantic
+    from cuneifox.learning.models import KnowledgeType
+
+    def concept(tx):
+        point = tx.progress.modules[0].knowledge_points[0]
+        point.type = KnowledgeType.CONCEPT
+        point.name = "Osmosis"
+        tx.touch()
+
+    service.store.mutate("p", concept)
+
+    async def judge(config, items):
+        assert items[0]["answer"] == "It is when stuff happens because of the thing."
+        return {
+            "kp1": semantic.Verdict(
+                result="partial",
+                confidence=0.99,
+                feedback="The explanation does not say what moves or why.",
+                reference_answer=(
+                    "Osmosis is the movement of water across a semipermeable membrane "
+                    "from low to high solute concentration."
+                ),
+            )
+        }
+
+    monkeypatch.setattr(semantic, "judge_answers", judge)
+    monkeypatch.setattr(tools, "_new_service", lambda: service)
+    result = await tools.MasteryAssessTool().execute(
+        _mastery_path_id="p",
+        knowledge_point_id="kp1",
+        _learner_message="It is when stuff happens because of the thing.",
+    )
+
+    assert result.success, result.content
+    payload = json.loads(result.content)
+    feedback = payload["feynman_feedback"]
+    codes = {item["code"] for item in feedback["weaknesses"]}
+    assert feedback["band"] == "needs_work"
+    assert {"too_brief", "missing_terms", "no_example"} <= codes
+    assert "Too brief" in payload["instruction"]
+    assert "Too brief" in payload["next_step"]
+    assert "deterministic" in payload["instruction"].lower()
+    # The deterministic diagnosis is advisory; the semantic verdict still owns the gate.
+    assert payload["passed"] is False
+    assert service.store.load("p").qualitative_mastery["kp1"] is False
+
+
+@pytest.mark.asyncio
 async def test_partial_packet_binds_only_exact_question_and_rejects_forged_original(
     service, monkeypatch
 ):

@@ -1729,3 +1729,29 @@ a[href^="#dt-locator-"]:hover {
     box-shadow: var(--dt-desktop-card-shadow);
   }
 }
+
+/* Very short viewports (small phones and landscape) have little room between
+   the page bar and composer. Scale the home greeting down instead of letting
+   it grow under the bar; at the shortest heights, leave the composer alone. */
+@media (max-height: 640px) {
+  .dt-welcome-hero {
+    padding-bottom: 4px !important;
+  }
+
+  .dt-welcome-heading {
+    font-size: clamp(16px, 3.2vh, 26px) !important;
+    line-height: 1.05 !important;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  .dt-welcome-mark {
+    display: none !important;
+  }
+}
+
+@media (max-height: 520px) {
+  .dt-welcome-hero {
+    display: none !important;
+  }
+}

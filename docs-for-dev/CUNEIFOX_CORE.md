@@ -22,6 +22,23 @@ documentation, login, mascot, and pet.
 | Theme art | 22 original CSS/SVG treatments, no runtime network assets. | `web/app/theme-art.css`, `web/public/theme-art/` |
 | Fox pet | Account-scoped sleep/wake state syncs across devices/tabs via `/api/cuneifox/pet`; localStorage is an immediate/offline cache. No model calls. | `web/components/pet/PetFox.tsx`, `web/components/pet/usePetSleep.ts`, `cuneifox/local/pet.py` |
 
+### Deterministic Feynman clarity diagnostics
+
+`cuneifox/local/feynman_feedback.py` reads a learner explanation with the
+objective name and the source facets that the assessment was allowed to use,
+then returns a deterministic 0–100 clarity score and ordered weaknesses: too
+brief, missing key terms, no mechanism or relationship, no concrete example,
+vague wording, hedging, and repetition. It is pure standard-library Python and
+never calls a model.
+
+When a guided-mastery Feynman check fails, the failed `mastery_assess` result
+carries this diagnosis (`feynman_feedback`) and the tutor's next-step
+instruction names the weak spots to teach before asking for another
+explanation. The semantic assessment remains the mastery gate; the clarity
+score is diagnostic evidence, not a pass flag. The behaviour is covered by
+`tests/cuneifox/test_feynman_feedback.py` and
+`tests/capabilities/test_mastery_semantic_assessment.py`.
+
 ## Backend layout
 
 - `cuneifox/local/tools.py` — safe AST calculator, clock, and unit converter

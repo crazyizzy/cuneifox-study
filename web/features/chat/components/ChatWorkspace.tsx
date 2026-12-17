@@ -2862,14 +2862,14 @@ export default function ChatWorkspace() {
               ) : !hasMessages ? (
                 // Clipped rather than pushed under the header when a short
                 // window leaves the greeting no room.
-                <div className="flex w-full flex-1 min-h-0 items-end justify-center overflow-hidden pb-14 animate-fade-in px-6">
-                  <div className="dt-anime-welcome w-full max-w-[960px] flex items-center justify-center gap-4">
+                <div className="dt-welcome-hero flex w-full flex-1 min-h-0 items-end justify-center overflow-hidden pb-4 px-4 sm:pb-14 sm:px-6 animate-fade-in">
+                  <div className="dt-anime-welcome w-full max-w-[960px] flex items-center justify-center gap-2.5 sm:gap-4">
                     <img
                       src="/brand/black-logo.png"
                       alt="Cuneifox"
                       width={40}
                       height={40}
-                      className="anime-hide h-10 w-10 select-none dark:invert"
+                      className="dt-welcome-mark anime-hide h-8 w-8 select-none dark:invert sm:h-10 sm:w-10"
                       draggable={false}
                     />
                     <img
@@ -2878,10 +2878,10 @@ export default function ChatWorkspace() {
                       aria-hidden="true"
                       width={56}
                       height={56}
-                      className="anime-only anime-mascot h-14 w-14 select-none"
+                      className="dt-welcome-mark anime-only anime-mascot h-10 w-10 select-none sm:h-14 sm:w-14"
                       draggable={false}
                     />
-                    <h1 className="font-serif text-[40px] font-medium leading-[1.1] tracking-[-0.015em] text-[var(--foreground)]">
+                    <h1 className="dt-welcome-heading font-serif text-[clamp(26px,8vw,40px)] font-medium leading-[1.06] tracking-[-0.015em] text-[var(--foreground)] sm:leading-[1.1]">
                       {t(welcomeGreeting)}
                     </h1>
                   </div>

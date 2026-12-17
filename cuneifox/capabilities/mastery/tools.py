@@ -2322,6 +2322,9 @@ class MasteryAssessTool(BaseTool):
                 "are assessed, and the result records that limit. "
                 "A non-passing result may carry `next_step`: ask for exactly the missing element "
                 "it names (explain it first if it was not taught yet), not other sub-questions. "
+                "A non-passing result may also carry `feynman_feedback`: deterministic clarity "
+                "flags from the actual explanation. Name and teach the weak spots it reports, "
+                "without treating its score as the mastery gate. "
                 "When only a focus-scoped PDF packet exists, the first call prepares objective-scoped "
                 "evidence for this objective once and re-assesses the same answer, so do not repeat "
                 "the learner's answer yourself and do not prepare the same objective again. "
@@ -2540,6 +2543,23 @@ class MasteryAssessTool(BaseTool):
             if not mastered:
                 # The generic "explain it again" move would compete with it.
                 payload["instruction"] = payload["next_step"]
+        diagnosis = receipt.get("feynman_feedback") or {}
+        if not passed and diagnosis.get("weaknesses"):
+            labels = "; ".join(
+                str(item.get("label") or "").strip()
+                for item in diagnosis.get("weaknesses", [])
+                if isinstance(item, dict) and item.get("label")
+            )
+            if labels:
+                guidance = (
+                    " Deterministic Feynman check: clarity "
+                    f"{diagnosis.get('score')}/100. Name these weak spots and teach the "
+                    f"most important one before asking for another explanation: {labels}. "
+                    "Use a fresh concrete example; if a weakness is repeating, change the "
+                    "teaching approach. Treat this clarity score as diagnostic, not as the gate."
+                )
+                payload["instruction"] = (str(payload.get("instruction") or "") + guidance).strip()
+                payload["next_step"] = (str(payload.get("next_step") or "") + guidance).strip()
         return _json_result(payload, meta_key="mastery_assess")
 
 

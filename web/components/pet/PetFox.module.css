@@ -251,34 +251,45 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
+  /* Below the shell's mobile breakpoint the content spans the viewport, so a
+     mid-right dock would sit over the composer. Use the free top-right corner
+     of the mobile header as a compact, touch-sized pet button instead. */
   .dock {
-    top: 42%;
+    top: calc(env(safe-area-inset-top, 0px) + 2px);
     right: 8px;
+    transform: none;
   }
 
   .button {
-    width: 58px;
-    padding: 8px 4px 6px;
-    border-radius: 16px;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    border-radius: 12px;
   }
 
   .art {
-    width: 44px;
-    height: 44px;
+    width: 30px;
+    height: 30px;
   }
 
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+
+  .bubble,
   .name {
-    font-size: 8px;
+    display: none;
   }
+}
 
-  .bubble {
-    top: -17px;
-    left: 2px;
-    font-size: 9px;
-  }
-
-  .tip {
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* In this range the sidebar remains, but the composer can still reach the
+     right edge of the main column. Keep the floating dock out of its way; the
+     pet remains available at phone widths (header button) and on wide
+     desktops (floating dock). */
+  .dock {
     display: none;
   }
 }
