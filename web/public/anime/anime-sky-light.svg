@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2fa"/>
+      <stop offset="0.36" stop-color="#ffe5f5"/>
+      <stop offset="0.7" stop-color="#eee2ff"/>
+      <stop offset="1" stop-color="#dcebff"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <g id="blossom">
+      <g fill="#ffc4e1">
+        <ellipse cx="0" cy="-20" rx="9" ry="18"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(288)"/>
+      </g>
+      <circle r="6" fill="#ffe9a8"/>
+      <circle cx="-2" cy="-2" r="2.2" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <g id="blossom-white">
+      <g fill="#fff7fc">
+        <ellipse cx="0" cy="-20" rx="9" ry="18"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-20" rx="9" ry="18" transform="rotate(288)"/>
+      </g>
+      <circle r="6" fill="#ffe9a8"/>
+    </g>
+    <path id="petal" d="M0 0 C9 -9 12 -24 0 -34 C-12 -24 -9 -9 0 0Z"/>
+    <path id="sparkle" d="M0 -18 C2 -6 6 -2 18 0 C6 2 2 6 0 18 C-2 6 -6 2 -18 0 C-6 -2 -2 -6 0 -18Z"/>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1290" cy="170" r="390" fill="url(#halo)"/>
+  <circle cx="1290" cy="170" r="92" fill="#fffdf7" opacity="0.72"/>
+
+  <g fill="#ffffff" filter="url(#soft)">
+    <g opacity="0.58">
+      <ellipse cx="170" cy="232" rx="250" ry="58"/>
+      <ellipse cx="330" cy="198" rx="150" ry="44"/>
+      <ellipse cx="70" cy="268" rx="130" ry="38"/>
+    </g>
+    <g opacity="0.38">
+      <ellipse cx="1110" cy="334" rx="180" ry="38"/>
+      <ellipse cx="1240" cy="306" rx="115" ry="30"/>
+    </g>
+    <g opacity="0.42">
+      <ellipse cx="1370" cy="890" rx="300" ry="58"/>
+      <ellipse cx="1150" cy="926" rx="170" ry="40"/>
+      <ellipse cx="860" cy="944" rx="170" ry="34"/>
+    </g>
+  </g>
+
+  <path d="M0 820 C220 752 430 874 672 814 C905 756 1120 868 1350 802 C1450 774 1540 812 1600 794 L1600 1000 L0 1000 Z" fill="#ffffff" opacity="0.2"/>
+  <path d="M0 902 C260 842 500 934 760 882 C1020 830 1250 922 1600 850 L1600 1000 L0 1000 Z" fill="#ffdef3" opacity="0.24"/>
+
+  <g opacity="0.12">
+    <use href="#blossom" transform="translate(146 894) scale(4.4) rotate(12)"/>
+    <use href="#blossom" transform="translate(414 956) scale(2.5) rotate(-20)"/>
+    <use href="#blossom" transform="translate(1370 836) scale(3.2) rotate(28)"/>
+  </g>
+
+  <g fill="none" stroke="#b9789f" stroke-linecap="round" opacity="0.4">
+    <path d="M1630 76 C1502 108 1430 146 1322 168" stroke-width="10"/>
+    <path d="M1460 128 C1392 92 1346 72 1278 62" stroke-width="5"/>
+    <path d="M1422 146 C1382 180 1344 202 1282 218" stroke-width="4.5"/>
+    <path d="M1552 90 C1512 52 1464 38 1402 36" stroke-width="4"/>
+  </g>
+
+  <g>
+    <use href="#blossom" transform="translate(1318 172) scale(1.35) rotate(10)"/>
+    <use href="#blossom" transform="translate(1232 212) scale(0.95) rotate(-22)"/>
+    <use href="#blossom" transform="translate(1462 120) scale(1.1) rotate(34)"/>
+    <use href="#blossom" transform="translate(1524 62) scale(0.8) rotate(-12)"/>
+    <use href="#blossom" transform="translate(1384 58) scale(0.76) rotate(-40)"/>
+    <use href="#blossom-white" transform="translate(1338 268) scale(0.7) rotate(54)" opacity="0.85"/>
+    <use href="#blossom-white" transform="translate(1188 128) scale(0.72) rotate(62)" opacity="0.8"/>
+    <use href="#blossom-white" transform="translate(1500 170) scale(0.58) rotate(-30)" opacity="0.85"/>
+  </g>
+
+  <g opacity="0.7">
+    <use href="#petal" transform="translate(392 366) rotate(32) scale(0.8)" fill="#ffaed6"/>
+    <use href="#petal" transform="translate(544 612) rotate(-48) scale(0.58)" fill="#ffc0e0"/>
+    <use href="#petal" transform="translate(1166 536) rotate(68) scale(0.68)" fill="#ff9fcd"/>
+    <use href="#petal" transform="translate(1472 604) rotate(-18) scale(0.58)" fill="#ffc4e2"/>
+    <use href="#petal" transform="translate(822 266) rotate(22) scale(0.5)" fill="#ffb3d8" opacity="0.7"/>
+    <use href="#petal" transform="translate(230 708) rotate(-32) scale(0.56)" fill="#ffb3d8"/>
+    <use href="#petal" transform="translate(1504 788) rotate(58) scale(0.54)" fill="#ff9fcd"/>
+    <use href="#petal" transform="translate(712 870) rotate(8) scale(0.46)" fill="#ffc4e2" opacity="0.7"/>
+    <use href="#petal" transform="translate(1030 160) rotate(-64) scale(0.44)" fill="#ffc4e2" opacity="0.75"/>
+    <use href="#petal" transform="translate(640 470) rotate(112) scale(0.42)" fill="#ffb3d8" opacity="0.6"/>
+  </g>
+
+  <g fill="#ffffff">
+    <use href="#sparkle" transform="translate(262 154) scale(0.45)" opacity="0.85"/>
+    <use href="#sparkle" transform="translate(690 198) scale(0.32)" opacity="0.65"/>
+    <use href="#sparkle" transform="translate(940 342) scale(0.38)" opacity="0.7"/>
+    <use href="#sparkle" transform="translate(1208 466) scale(0.36)" opacity="0.7"/>
+    <use href="#sparkle" transform="translate(1430 396) scale(0.44)" opacity="0.65"/>
+    <use href="#sparkle" transform="translate(514 780) scale(0.4)" opacity="0.65"/>
+    <use href="#sparkle" transform="translate(880 686) scale(0.28)" opacity="0.5"/>
+    <use href="#sparkle" transform="translate(100 476) scale(0.36)" opacity="0.6"/>
+  </g>
+</svg>

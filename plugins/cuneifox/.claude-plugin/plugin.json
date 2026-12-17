@@ -1,0 +1,19 @@
+{
+  "name": "cuneifox",
+  "version": "1.0.0",
+  "description": "Agent skills for Cuneifox: the existing cuneifox-cli skill plus guided setup and troubleshooting, and building and evaluating knowledge bases for RAG.",
+  "author": {
+    "name": "Cuneifox"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "cuneifox",
+    "education",
+    "tutoring",
+    "rag",
+    "knowledge-base",
+    "cli",
+    "agent-skills"
+  ],
+  "skills": "./skills/"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "memory",
+  "distribution": "cuneifox-memory",
+  "requires": [],
+  "optional": [],
+  "paths": [
+    "cuneifox/services/memory",
+    "cuneifox_cli/memory.py",
+    "cuneifox/api/routers/memory.py",
+    "cuneifox/agents/loop/native_memory.py"
+  ],
+  "capabilities": {},
+  "loops": {},
+  "tools": {
+    "read_memory": {
+      "class_path": "cuneifox.tools.builtin:ReadMemoryTool",
+      "order": 13
+    },
+    "write_memory": {
+      "class_path": "cuneifox.tools.builtin:WriteMemoryTool",
+      "order": 14
+    }
+  },
+  "routes": [
+    {
+      "reference": "cuneifox.api.routers.memory:router",
+      "options": {
+        "prefix": "/api/memory",
+        "tags": [
+          "memory"
+        ]
+      },
+      "auth": "learning",
+      "order": 662
+    }
+  ],
+  "commands": [
+    {
+      "name": "memory",
+      "register": "cuneifox_cli.memory:register",
+      "help": "Manage memory."
+    }
+  ],
+  "navigation": [
+    "/memory"
+  ],
+  "services": [],
+  "requirements": [],
+  "executables": []
+}

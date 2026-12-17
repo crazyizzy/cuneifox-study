@@ -1,0 +1,1190 @@
+/*
+ * Theme art for every selectable palette.
+ *
+ * The attribute is stamped from lib/themes.ts metadata: ThemeScript writes it
+ * before hydration and applyThemeToDocument keeps it in sync after a change.
+ * Every treatment is original CSS and locally authored SVG in
+ * public/theme-art (no external runtime assets, no copyrighted artwork).
+ * Backdrops paint behind the transparent app shell so opaque cards, menus,
+ * and composer surfaces keep their text contrast. System resolves to
+ * snow-frost (light) or dark-embers (dark); "os-adaptive" is the equivalent
+ * fallback if the preference itself is ever painted.
+ */
+
+:root {
+  --theme-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", monospace;
+}
+
+/* Shared: the backdrop lives on <html>; the rails and scroll containers that
+   normally paint --background step aside so it shows through, while cards keep
+   their own solid fills for readability. Clearing the whole body background
+   also lets the art show through Glass, whose base palette paints a gradient
+   on <body>. */
+html[data-theme-art] body {
+  background: transparent !important;
+}
+
+html[data-theme-art] [data-desktop-main],
+html[data-theme-art] .chat-preview-shell {
+  background-color: transparent !important;
+}
+
+/* The Windows desktop frame paints its own shell background; keep the art
+   visible there without touching the settings overlay scrim. */
+html[data-desktop-frame="windows"][data-theme-art]
+  [data-desktop-shell]:not([data-settings-shell]) {
+  background-color: transparent !important;
+}
+
+html[data-theme-art] [data-settings-card] {
+  background-image: var(--theme-art-card-image, none);
+  background-position: center;
+  background-size: cover;
+  background-attachment: local;
+}
+
+/* ── Shared art framework ─────────────────────────────────────────────────
+   The five original hero treatments keep their bespoke rules further down.
+   Every other theme composes its backdrop from variables set in its own
+   block: a fixed scene illustration, an optional CSS overlay, and accent
+   tokens read by the shell rules below. Scene art sits on z-index -1 so
+   opaque cards, rails, menus and the composer keep their fills and contrast.
+   All motion is transform/opacity-only and only runs when the user has not
+   asked for reduced motion. */
+
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--theme-art-scene, none);
+  background-position: var(--theme-art-scene-pos, center bottom);
+  background-size: var(--theme-art-scene-size, cover);
+  background-repeat: no-repeat;
+  opacity: var(--theme-art-scene-opacity, 1);
+}
+
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--theme-art-overlay, none);
+  background-position: var(--theme-art-overlay-pos, center);
+  background-size: var(--theme-art-overlay-size, cover);
+  background-repeat: var(--theme-art-overlay-repeat, no-repeat);
+  opacity: var(--theme-art-overlay-opacity, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"]) body::before {
+    animation: var(--theme-art-scene-motion, none);
+  }
+  html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"]) body::after {
+    animation: var(--theme-art-overlay-motion, none);
+  }
+}
+
+/* Phones show the whole scene at the bottom instead of cropping its sides;
+   the base gradients still fill the viewport above it. Anime keeps its own
+   sky-covering petal layer. */
+@media (max-width: 767px) {
+  html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"]) body::before {
+    background-size: min(100%, 960px) auto;
+    background-position: center bottom;
+  }
+}
+
+/* Shell accents for every non-hero, non-anime art theme. Base themes use
+   values close to their existing primaries; the newer palettes set tokens
+   that match their scene. The [data-ui-layout] arm outranks modern.css. */
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] .dt-product-sidebar,
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] [data-desktop-sidebar] aside {
+  background-image: var(--theme-art-sidebar-image, none);
+  border-right-color: var(--theme-art-sidebar-border, var(--border));
+}
+
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] .dt-navigation-row.is-active {
+  background: var(--theme-art-nav-bg, var(--accent));
+  box-shadow: inset 3px 0 0 var(--theme-art-nav-accent, var(--primary));
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] .dt-composer-surface {
+  border-color: var(--theme-art-composer-edge, var(--border)) !important;
+  box-shadow:
+    0 0 0 1px var(--theme-art-composer-edge, var(--border)),
+    0 18px 46px -22px var(--theme-art-composer-glow, rgba(0, 0, 0, 0.45)) !important;
+}
+
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] .dt-composer-surface:focus-within {
+  border-color: var(--ring) !important;
+  box-shadow:
+    0 0 0 1px var(--ring),
+    0 0 0 4px color-mix(in srgb, var(--ring) 16%, transparent),
+    0 18px 46px -22px var(--theme-art-composer-glow, rgba(0, 0, 0, 0.45)) !important;
+}
+
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] .btn-primary,
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] .dt-btn-primary,
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"])[data-ui-layout] .dt-new-conversation {
+  background-image: var(--theme-art-cta-gradient, none);
+  border-color: transparent !important;
+  color: var(--theme-art-cta-ink, var(--primary-foreground)) !important;
+  box-shadow: var(--theme-art-cta-shadow, none);
+}
+
+html[data-theme-art]:not([data-theme-art="synthwave-sunset"], [data-theme-art="cyberpunk-hazard"], [data-theme-art="matrix-rain"], [data-theme-art="tokyo-night-skyline"], [data-theme-art="kanagawa-waves"], [data-theme-art="anime-sakura"], [data-theme-art="anime-night-sakura"]) ::selection {
+  background: var(--theme-art-selection-bg, var(--primary));
+  color: var(--theme-art-selection-fg, var(--primary-foreground));
+}
+
+/* Display type is themed for the newer palettes only; the Essentials keep
+   their existing typography, and anime.css keeps its own title treatment. */
+html[data-theme-art]:is([data-theme-art="catppuccin-clouds"], [data-theme-art="catppuccin-cafe"], [data-theme-art="dracula-castle"], [data-theme-art="nord-aurora"], [data-theme-art="rose-pine-roses"], [data-theme-art="gruvbox-sunset"], [data-theme-art="everforest-forest"], [data-theme-art="one-dark-terminal"], [data-theme-art="ayu-mirage-dunes"], [data-theme-art="solarized-paper"])[data-ui-layout] {
+  --dt-page-title-font: var(--theme-art-title-font, var(--font-sans), ui-sans-serif, system-ui, sans-serif);
+}
+
+html[data-theme-art]:is([data-theme-art="catppuccin-clouds"], [data-theme-art="catppuccin-cafe"], [data-theme-art="dracula-castle"], [data-theme-art="nord-aurora"], [data-theme-art="rose-pine-roses"], [data-theme-art="gruvbox-sunset"], [data-theme-art="everforest-forest"], [data-theme-art="one-dark-terminal"], [data-theme-art="ayu-mirage-dunes"], [data-theme-art="solarized-paper"])[data-ui-layout] .dt-page-title,
+html[data-theme-art]:is([data-theme-art="catppuccin-clouds"], [data-theme-art="catppuccin-cafe"], [data-theme-art="dracula-castle"], [data-theme-art="nord-aurora"], [data-theme-art="rose-pine-roses"], [data-theme-art="gruvbox-sunset"], [data-theme-art="everforest-forest"], [data-theme-art="one-dark-terminal"], [data-theme-art="ayu-mirage-dunes"], [data-theme-art="solarized-paper"])[data-ui-layout] [data-page-header] h1 {
+  letter-spacing: var(--theme-art-title-tracking, normal);
+  text-shadow: var(--theme-art-title-shadow, none);
+}
+
+html[data-theme-art]:is([data-theme-art="catppuccin-clouds"], [data-theme-art="catppuccin-cafe"], [data-theme-art="dracula-castle"], [data-theme-art="nord-aurora"], [data-theme-art="rose-pine-roses"], [data-theme-art="gruvbox-sunset"], [data-theme-art="everforest-forest"], [data-theme-art="one-dark-terminal"], [data-theme-art="ayu-mirage-dunes"], [data-theme-art="solarized-paper"])[data-ui-layout] .dt-anime-welcome h1 {
+  font-family: var(--theme-art-title-font, var(--font-sans), ui-sans-serif, system-ui, sans-serif);
+  letter-spacing: var(--theme-art-title-tracking, normal);
+  text-shadow: var(--theme-art-title-shadow, none);
+}
+
+@keyframes theme-art-sway {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.02) translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes theme-art-flicker {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes theme-art-snow-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 240px, 0);
+  }
+}
+
+@keyframes theme-art-aurora-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Synthwave '84 — sunset horizon + perspective grid ───────────────────── */
+
+html[data-theme-art="synthwave-sunset"] {
+  --theme-art-card-image:
+    radial-gradient(120% 90% at 50% 112%, rgba(255, 126, 219, 0.32), transparent 62%),
+    linear-gradient(180deg, #1d1329 0%, #241b2f 55%, #2a1744 100%);
+  background-color: #1a1026;
+  background-image:
+    radial-gradient(120% 85% at 50% 112%, rgba(255, 126, 219, 0.42) 0%, rgba(255, 126, 219, 0.1) 40%, transparent 68%),
+    radial-gradient(circle at 50% 88%, rgba(255, 206, 120, 0.34) 0%, rgba(255, 126, 219, 0.24) 14%, rgba(54, 249, 246, 0) 38%),
+    linear-gradient(180deg, #1a1025 0%, #21172d 44%, #2a1744 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* The grid only emerges below the horizon line, so the top of the app stays
+   calm behind headers and the sidebar. */
+html[data-theme-art="synthwave-sunset"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 126, 219, 0.16) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgba(54, 249, 246, 0.12) 0 1px, transparent 1px 64px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0, 0, 0, 0.85) 76%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0, 0, 0, 0.85) 76%, #000 100%);
+}
+
+:root[data-theme-art="synthwave-sunset"],
+:root[data-theme-art="synthwave-sunset"][data-ui-layout] {
+  --dt-page-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --dt-radius-sm: 8px;
+  --dt-radius-md: 12px;
+  --dt-radius-lg: 16px;
+}
+
+html[data-theme-art="synthwave-sunset"] .dt-product-sidebar,
+html[data-theme-art="synthwave-sunset"] [data-desktop-sidebar] aside {
+  background-image:
+    linear-gradient(180deg, rgba(255, 126, 219, 0.1), transparent 34%),
+    linear-gradient(0deg, rgba(54, 249, 246, 0.07), transparent 30%);
+  border-right-color: rgba(255, 126, 219, 0.3);
+}
+
+html[data-theme-art="synthwave-sunset"] .dt-page-title,
+html[data-theme-art="synthwave-sunset"] [data-page-header] h1,
+html[data-theme-art="synthwave-sunset"] .dt-anime-welcome h1 {
+  font-family: var(--font-serif), var(--font-hangul), Georgia, serif;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 20px rgba(255, 126, 219, 0.45),
+    0 2px 2px rgba(26, 16, 37, 0.7);
+}
+
+html[data-theme-art="synthwave-sunset"] .dt-navigation-row.is-active {
+  background: linear-gradient(90deg, rgba(255, 126, 219, 0.22), rgba(54, 249, 246, 0.08));
+  box-shadow: inset 2px 0 0 #ff7edb;
+  font-weight: 600;
+}
+
+html[data-theme-art="synthwave-sunset"] .dt-composer-surface {
+  border-color: rgba(255, 126, 219, 0.42) !important;
+  box-shadow:
+    0 0 0 1px rgba(54, 249, 246, 0.14),
+    0 18px 46px -22px rgba(255, 126, 219, 0.55),
+    0 6px 18px -8px rgba(54, 249, 246, 0.22) !important;
+}
+
+html[data-theme-art="synthwave-sunset"] .btn-primary,
+html[data-theme-art="synthwave-sunset"] .dt-btn-primary,
+html[data-theme-art="synthwave-sunset"] .dt-new-conversation {
+  background-image: linear-gradient(135deg, #ff7edb 0%, #b46bff 52%, #36f9f6 130%);
+  border-color: transparent !important;
+  color: #1a1025 !important;
+  box-shadow:
+    0 10px 26px -12px rgba(255, 126, 219, 0.65),
+    0 2px 10px rgba(54, 249, 246, 0.22);
+}
+
+html[data-theme-art="synthwave-sunset"] ::selection {
+  background: rgba(255, 126, 219, 0.45);
+  color: #fff0ff;
+}
+
+/* ── Cyberpunk — scanlines, hazard edges, hard corners ───────────────────── */
+
+html[data-theme-art="cyberpunk-hazard"] {
+  --theme-art-card-image:
+    repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.05) 0 1px, transparent 1px 4px),
+    radial-gradient(90% 70% at 12% 0%, rgba(0, 240, 255, 0.16), transparent 58%),
+    radial-gradient(80% 70% at 100% 100%, rgba(255, 0, 60, 0.14), transparent 60%);
+  background-color: #0d0221;
+  background-image:
+    radial-gradient(90% 70% at 12% 0%, rgba(0, 240, 255, 0.2), transparent 58%),
+    radial-gradient(85% 75% at 100% 100%, rgba(255, 0, 60, 0.18), transparent 62%),
+    linear-gradient(180deg, #0d0221 0%, #12052a 55%, #070112 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+html[data-theme-art="cyberpunk-hazard"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, rgba(220, 240, 255, 0.045) 0 1px, transparent 1px 4px);
+}
+
+/* A thin hazard band along the bottom edge — present on every route without
+   putting stripes behind body text. */
+html[data-theme-art="cyberpunk-hazard"] body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(252, 238, 10, 0.75) 0 10px, transparent 10px 24px),
+    repeating-linear-gradient(135deg, rgba(0, 240, 255, 0.45) 0 10px, transparent 10px 24px);
+  background-size: 240px 100%, 240px 100%;
+  background-position: 0 0, 120px 0;
+}
+
+:root[data-theme-art="cyberpunk-hazard"],
+:root[data-theme-art="cyberpunk-hazard"][data-ui-layout] {
+  --dt-page-title-font: var(--theme-mono);
+}
+
+html[data-theme-art="cyberpunk-hazard"] .dt-product-sidebar,
+html[data-theme-art="cyberpunk-hazard"] [data-desktop-sidebar] aside {
+  background-image:
+    linear-gradient(180deg, rgba(0, 240, 255, 0.1), transparent 30%),
+    linear-gradient(0deg, rgba(252, 238, 10, 0.08), transparent 30%);
+  border-right: 2px solid rgba(252, 238, 10, 0.35);
+  box-shadow: 2px 0 0 rgba(0, 240, 255, 0.18);
+}
+
+html[data-theme-art="cyberpunk-hazard"] .surface-card,
+html[data-theme-art="cyberpunk-hazard"] [data-settings-card],
+html[data-theme-art="cyberpunk-hazard"] .dt-composer-surface {
+  border-radius: 4px !important;
+}
+
+html[data-theme-art="cyberpunk-hazard"] .dt-page-title,
+html[data-theme-art="cyberpunk-hazard"] [data-page-header] h1,
+html[data-theme-art="cyberpunk-hazard"] .dt-anime-welcome h1 {
+  font-family: var(--theme-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    2px 0 0 rgba(0, 240, 255, 0.55),
+    -2px 0 0 rgba(255, 0, 60, 0.45);
+}
+
+html[data-theme-art="cyberpunk-hazard"] .dt-navigation-row.is-active {
+  background: linear-gradient(90deg, rgba(252, 238, 10, 0.2), rgba(0, 240, 255, 0.1));
+  box-shadow: inset 3px 0 0 #fcee0a;
+  color: #f8fbff;
+  font-weight: 600;
+}
+
+html[data-theme-art="cyberpunk-hazard"] .dt-composer-surface {
+  border-color: rgba(252, 238, 10, 0.48) !important;
+  box-shadow:
+    4px 4px 0 rgba(0, 240, 255, 0.22),
+    -3px -3px 0 rgba(255, 0, 60, 0.18) !important;
+}
+
+html[data-theme-art="cyberpunk-hazard"] .btn-primary,
+html[data-theme-art="cyberpunk-hazard"] .dt-btn-primary,
+html[data-theme-art="cyberpunk-hazard"] .dt-new-conversation {
+  background-image: linear-gradient(135deg, #fcee0a 0%, #ffd400 100%);
+  border-color: #fcee0a !important;
+  border-radius: 2px !important;
+  color: #0d0221 !important;
+  box-shadow: 3px 3px 0 rgba(0, 240, 255, 0.65);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme-art="cyberpunk-hazard"] ::selection {
+  background: rgba(252, 238, 10, 0.55);
+  color: #0d0221;
+}
+
+/* ── Matrix — terminal typography + code-rain columns ───────────────────── */
+
+html[data-theme-art="matrix-rain"] {
+  --theme-art-card-image:
+    repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #020403 0%, #050805 55%, #020604 100%);
+  background-color: #020403;
+  background-image:
+    radial-gradient(110% 70% at 50% -8%, rgba(0, 255, 65, 0.16), transparent 60%),
+    linear-gradient(180deg, #020403 0%, #050805 50%, #020604 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Vertical columns fade out toward the bottom, like falling rain settling
+   into the page instead of running over the text. */
+html[data-theme-art="matrix-rain"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 255, 65, 0.1) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(0, 255, 65, 0.05) 0 2px, transparent 2px 78px),
+    repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.045) 0 1px, transparent 1px 6px);
+  background-position: 0 0, 13px 0, 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 38%, transparent 82%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 38%, transparent 82%);
+}
+
+:root[data-theme-art="matrix-rain"],
+:root[data-theme-art="matrix-rain"][data-ui-layout] {
+  --dt-page-title-font: var(--theme-mono);
+}
+
+html[data-theme-art="matrix-rain"] body,
+html[data-theme-art="matrix-rain"] button,
+html[data-theme-art="matrix-rain"] input,
+html[data-theme-art="matrix-rain"] textarea,
+html[data-theme-art="matrix-rain"] select {
+  font-family: var(--theme-mono);
+}
+
+/* Sidebars keep the sans stack so long navigation labels do not wrap in mono. */
+html[data-theme-art="matrix-rain"] .dt-product-sidebar *,
+html[data-theme-art="matrix-rain"] [data-desktop-sidebar] aside * {
+  font-family: var(--font-sans);
+}
+
+html[data-theme-art="matrix-rain"] .dt-product-sidebar,
+html[data-theme-art="matrix-rain"] [data-desktop-sidebar] aside {
+  background-image:
+    linear-gradient(180deg, rgba(0, 255, 65, 0.08), transparent 35%),
+    repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.04) 0 1px, transparent 1px 4px);
+  border-right-color: rgba(0, 255, 65, 0.28);
+}
+
+html[data-theme-art="matrix-rain"] .dt-page-title,
+html[data-theme-art="matrix-rain"] [data-page-header] h1,
+html[data-theme-art="matrix-rain"] .dt-anime-welcome h1 {
+  font-family: var(--theme-mono);
+  letter-spacing: 0.04em;
+  color: #c8ffcf;
+  text-shadow: 0 0 14px rgba(0, 255, 65, 0.45);
+}
+
+html[data-theme-art="matrix-rain"] .dt-navigation-row.is-active {
+  background: linear-gradient(90deg, rgba(0, 255, 65, 0.18), transparent);
+  box-shadow: inset 2px 0 0 #00ff41;
+}
+
+html[data-theme-art="matrix-rain"] .dt-composer-surface {
+  border-radius: 2px !important;
+  border-color: rgba(0, 255, 65, 0.35) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 65, 0.12),
+    0 0 26px -10px rgba(0, 255, 65, 0.4) !important;
+}
+
+html[data-theme-art="matrix-rain"] .btn-primary,
+html[data-theme-art="matrix-rain"] .dt-btn-primary,
+html[data-theme-art="matrix-rain"] .dt-new-conversation {
+  background-image: linear-gradient(180deg, #00ff41 0%, #00c933 100%);
+  border-color: #00ff41 !important;
+  border-radius: 2px !important;
+  color: #001a06 !important;
+  box-shadow: 0 0 18px -4px rgba(0, 255, 65, 0.55);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme-art="matrix-rain"] ::selection {
+  background: rgba(0, 255, 65, 0.35);
+  color: #f2fff4;
+}
+
+/* ── Tokyo Night — neon skyline columns and city haze ────────────────────── */
+
+html[data-theme-art="tokyo-night-skyline"] {
+  --theme-art-card-image:
+    radial-gradient(90% 70% at 20% 110%, rgba(122, 162, 247, 0.22), transparent 65%),
+    linear-gradient(180deg, #16161e 0%, #1a1b26 60%, #1b1b28 100%);
+  background-color: #14141f;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(125, 207, 255, 0.1) 0 2px, transparent 2px 40px),
+    repeating-linear-gradient(0deg, rgba(187, 154, 247, 0.06) 0 1px, transparent 1px 16px),
+    radial-gradient(85% 55% at 14% 102%, rgba(122, 162, 247, 0.34), transparent 62%),
+    radial-gradient(75% 50% at 88% 100%, rgba(187, 154, 247, 0.3), transparent 64%),
+    radial-gradient(60% 45% at 52% 108%, rgba(125, 207, 255, 0.22), transparent 62%),
+    linear-gradient(180deg, #14141f 0%, #1a1b26 52%, #1b1b28 100%);
+  background-size: 100% 34%, 100% 30%, auto, auto, auto, cover;
+  background-position: bottom, bottom, center, center, center, center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+:root[data-theme-art="tokyo-night-skyline"],
+:root[data-theme-art="tokyo-night-skyline"][data-ui-layout] {
+  --dt-page-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+}
+
+html[data-theme-art="tokyo-night-skyline"] .dt-product-sidebar,
+html[data-theme-art="tokyo-night-skyline"] [data-desktop-sidebar] aside {
+  background-image:
+    linear-gradient(180deg, rgba(122, 162, 247, 0.12), transparent 42%),
+    linear-gradient(0deg, rgba(187, 154, 247, 0.1), transparent 38%);
+  border-right-color: rgba(122, 162, 247, 0.24);
+}
+
+html[data-theme-art="tokyo-night-skyline"] .dt-page-title,
+html[data-theme-art="tokyo-night-skyline"] [data-page-header] h1,
+html[data-theme-art="tokyo-night-skyline"] .dt-anime-welcome h1 {
+  font-family: var(--font-serif), var(--font-hangul), Georgia, serif;
+  letter-spacing: 0.015em;
+  text-shadow: 0 0 22px rgba(122, 162, 247, 0.35);
+}
+
+html[data-theme-art="tokyo-night-skyline"] .dt-navigation-row.is-active {
+  background: linear-gradient(90deg, rgba(122, 162, 247, 0.22), rgba(187, 154, 247, 0.08));
+  box-shadow: inset 2px 0 0 #7aa2f7;
+  font-weight: 600;
+}
+
+html[data-theme-art="tokyo-night-skyline"] .dt-composer-surface {
+  border-color: rgba(122, 162, 247, 0.38) !important;
+  box-shadow:
+    0 12px 40px -22px rgba(122, 162, 247, 0.65),
+    0 0 0 1px rgba(125, 207, 255, 0.1) !important;
+}
+
+html[data-theme-art="tokyo-night-skyline"] .btn-primary,
+html[data-theme-art="tokyo-night-skyline"] .dt-btn-primary,
+html[data-theme-art="tokyo-night-skyline"] .dt-new-conversation {
+  background-image: linear-gradient(135deg, #7aa2f7 0%, #bb9af7 100%);
+  border-color: transparent !important;
+  color: #16161e !important;
+  box-shadow: 0 10px 26px -14px rgba(122, 162, 247, 0.65);
+}
+
+html[data-theme-art="tokyo-night-skyline"] ::selection {
+  background: rgba(122, 162, 247, 0.42);
+  color: #f2f6ff;
+}
+
+/* ── Kanagawa — red sun, ink ridges, and wave ripples ────────────────────── */
+
+html[data-theme-art="kanagawa-waves"] {
+  --theme-art-card-image:
+    radial-gradient(circle at 82% 14%, rgba(195, 64, 67, 0.3) 0 8%, transparent 20%),
+    repeating-radial-gradient(circle at 20% 112%, rgba(126, 156, 216, 0.12) 0 1.5px, transparent 1.5px 22px),
+    linear-gradient(180deg, #16161d 0%, #1f1f28 55%, #1c1c26 100%);
+  background-color: #16161d;
+  background-image:
+    radial-gradient(circle at 82% 14%, rgba(195, 64, 67, 0.4) 0%, rgba(195, 64, 67, 0.14) 8%, transparent 18%),
+    linear-gradient(168deg, transparent 58%, rgba(54, 54, 70, 0.55) 58.4%, rgba(22, 22, 29, 0.92) 88%),
+    linear-gradient(196deg, transparent 66%, rgba(42, 42, 55, 0.55) 66.4%, rgba(22, 22, 29, 0.9) 96%),
+    repeating-radial-gradient(circle at 18% 116%, rgba(126, 156, 216, 0.16) 0 1.5px, transparent 1.5px 24px),
+    repeating-radial-gradient(circle at 64% 122%, rgba(220, 215, 186, 0.1) 0 1.5px, transparent 1.5px 30px),
+    linear-gradient(180deg, #16161d 0%, #1f1f28 48%, #1c1c26 100%);
+  background-size: cover, cover, cover, 75% 36%, 70% 40%, cover;
+  background-position: top right, center, center, left bottom, right bottom, center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+:root[data-theme-art="kanagawa-waves"],
+:root[data-theme-art="kanagawa-waves"][data-ui-layout] {
+  --dt-page-title-font: var(--font-serif), var(--font-hangul), "Songti SC", "STSong", Georgia, serif;
+  --dt-radius-sm: 5px;
+  --dt-radius-md: 7px;
+  --dt-radius-lg: 9px;
+}
+
+html[data-theme-art="kanagawa-waves"] .dt-product-sidebar,
+html[data-theme-art="kanagawa-waves"] [data-desktop-sidebar] aside {
+  background-image:
+    linear-gradient(180deg, rgba(126, 156, 216, 0.1), transparent 45%),
+    linear-gradient(0deg, rgba(195, 64, 67, 0.08), transparent 30%);
+  border-right-color: rgba(220, 215, 186, 0.18);
+}
+
+html[data-theme-art="kanagawa-waves"] .dt-page-title,
+html[data-theme-art="kanagawa-waves"] [data-page-header] h1,
+html[data-theme-art="kanagawa-waves"] .dt-anime-welcome h1 {
+  font-family: var(--font-serif), var(--font-hangul), "Songti SC", "STSong", Georgia, serif;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme-art="kanagawa-waves"] .dt-navigation-row.is-active {
+  background: linear-gradient(90deg, rgba(195, 64, 67, 0.2), rgba(126, 156, 216, 0.1));
+  box-shadow: inset 2px 0 0 #c34043;
+  font-weight: 600;
+}
+
+html[data-theme-art="kanagawa-waves"] .dt-composer-surface {
+  border-color: rgba(220, 215, 186, 0.26) !important;
+  box-shadow:
+    0 16px 44px -24px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(126, 156, 216, 0.14) !important;
+}
+
+html[data-theme-art="kanagawa-waves"] .btn-primary,
+html[data-theme-art="kanagawa-waves"] .dt-btn-primary,
+html[data-theme-art="kanagawa-waves"] .dt-new-conversation {
+  background-image: linear-gradient(135deg, #7e9cd8 0%, #6d8bc4 100%);
+  border-color: transparent !important;
+  color: #16161d !important;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme-art="kanagawa-waves"] ::selection {
+  background: rgba(195, 64, 67, 0.4);
+  color: #fff6e8;
+}
+
+/* ── Snow (Default) — frosted pines, drifts, falling snow ────────────────── */
+
+html[data-theme-art="snow-frost"],
+html:not(.dark)[data-theme-art="os-adaptive"] {
+  color-scheme: light;
+  --theme-art-card-image:
+    radial-gradient(120% 90% at 85% 0%, rgba(191, 219, 254, 0.5), transparent 60%),
+    linear-gradient(180deg, #f8fcff 0%, #edf5fd 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(219, 234, 254, 0.72), transparent 42%),
+    linear-gradient(0deg, rgba(191, 219, 254, 0.35), transparent 38%);
+  --theme-art-sidebar-border: rgba(147, 180, 220, 0.45);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(191, 219, 254, 0.78), rgba(219, 234, 254, 0.35));
+  --theme-art-nav-accent: #4f83c4;
+  --theme-art-composer-edge: rgba(147, 180, 220, 0.65);
+  --theme-art-composer-glow: rgba(96, 140, 200, 0.5);
+  --theme-art-cta-gradient: linear-gradient(135deg, #2f74e0 0%, #2563eb 55%, #1d4ed8 100%);
+  --theme-art-cta-ink: #ffffff;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(37, 99, 235, 0.6);
+  --theme-art-selection-bg: rgba(147, 197, 253, 0.55);
+  --theme-art-selection-fg: #0b1d3a;
+  --theme-art-scene: url("/theme-art/snow-frost.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-overlay:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.95) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 72% 58%, rgba(255, 255, 255, 0.85) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 42% 82%, rgba(190, 214, 240, 0.7) 0 1.8px, transparent 2.4px);
+  --theme-art-overlay-size: 120px 120px, 240px 240px, 240px 240px;
+  --theme-art-overlay-repeat: repeat;
+  --theme-art-overlay-motion: theme-art-snow-fall 32s linear infinite;
+  background-color: #f5faff;
+  background-image:
+    radial-gradient(90% 70% at 12% 0%, rgba(219, 234, 254, 0.85), transparent 62%),
+    radial-gradient(80% 60% at 100% 100%, rgba(191, 219, 254, 0.5), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f4f9ff 55%, #e8f1fb 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+html[data-theme-art="snow-frost"] body::after,
+html:not(.dark)[data-theme-art="os-adaptive"] body::after {
+  inset: -240px 0 0 0;
+}
+
+/* ── Cream (light) — parchment, pressed botanicals, warm sun ─────────────── */
+
+html[data-theme-art="cream-parchment"] {
+  color-scheme: light;
+  --theme-art-card-image:
+    radial-gradient(120% 90% at 90% 0%, rgba(233, 160, 110, 0.28), transparent 58%),
+    linear-gradient(180deg, #fffdf8 0%, #f9f2e3 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(232, 214, 184, 0.62), transparent 42%),
+    linear-gradient(0deg, rgba(203, 164, 112, 0.22), transparent 38%);
+  --theme-art-sidebar-border: rgba(196, 160, 120, 0.45);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(226, 203, 172, 0.68), rgba(241, 230, 212, 0.4));
+  --theme-art-nav-accent: #b0501e;
+  --theme-art-composer-edge: rgba(196, 160, 120, 0.58);
+  --theme-art-composer-glow: rgba(176, 80, 30, 0.28);
+  --theme-art-cta-gradient: linear-gradient(135deg, #b85b2c 0%, #b0501e 55%, #8f3c12 100%);
+  --theme-art-cta-ink: #ffffff;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(176, 80, 30, 0.5);
+  --theme-art-selection-bg: rgba(203, 154, 106, 0.45);
+  --theme-art-selection-fg: #2e1a0d;
+  --theme-art-scene: url("/theme-art/cream-parchment.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-overlay:
+    repeating-linear-gradient(115deg, rgba(160, 120, 80, 0.05) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(25deg, rgba(160, 120, 80, 0.04) 0 1px, transparent 1px 7px);
+  --theme-art-overlay-size: auto;
+  --theme-art-overlay-repeat: repeat;
+  background-color: #fbf7ee;
+  background-image:
+    radial-gradient(90% 70% at 100% 0%, rgba(233, 160, 110, 0.22), transparent 62%),
+    radial-gradient(80% 60% at 0% 100%, rgba(203, 164, 112, 0.18), transparent 60%),
+    linear-gradient(180deg, #fffdf9 0%, #fbf6eb 55%, #f4ecdc 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Dark — hearth embers, rising sparks, smoke ──────────────────────────── */
+
+html[data-theme-art="dark-embers"],
+html.dark[data-theme-art="os-adaptive"] {
+  color-scheme: dark;
+  --theme-art-card-image:
+    radial-gradient(120% 90% at 50% 110%, rgba(224, 106, 46, 0.34), transparent 62%),
+    linear-gradient(180deg, #211e1c 0%, #171514 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(255, 138, 69, 0.1), transparent 42%),
+    linear-gradient(0deg, rgba(255, 138, 69, 0.12), transparent 38%);
+  --theme-art-sidebar-border: rgba(255, 138, 69, 0.2);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(255, 138, 69, 0.2), rgba(255, 138, 69, 0.04));
+  --theme-art-nav-accent: #e87b4a;
+  --theme-art-composer-edge: rgba(255, 150, 90, 0.36);
+  --theme-art-composer-glow: rgba(224, 106, 46, 0.55);
+  --theme-art-cta-gradient: linear-gradient(135deg, #ef8a55 0%, #d4734b 55%, #b85a36 100%);
+  --theme-art-cta-ink: #1a1918;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(212, 115, 75, 0.55);
+  --theme-art-selection-bg: rgba(224, 106, 46, 0.4);
+  --theme-art-selection-fg: #fff1e5;
+  --theme-art-scene: url("/theme-art/dark-embers.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-scene-motion: theme-art-flicker 8s ease-in-out infinite;
+  background-color: #171513;
+  background-image:
+    radial-gradient(110% 70% at 50% 105%, rgba(224, 106, 46, 0.38), transparent 62%),
+    radial-gradient(70% 50% at 85% 100%, rgba(255, 138, 69, 0.22), transparent 64%),
+    linear-gradient(180deg, #1f1c19 0%, #1a1918 55%, #12100f 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Glass — prismatic crystals and refracted light ──────────────────────── */
+
+html[data-theme-art="glass-prism"] {
+  color-scheme: dark;
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 15% 0%, rgba(168, 85, 247, 0.28), transparent 62%),
+    radial-gradient(80% 70% at 100% 100%, rgba(34, 211, 238, 0.18), transparent 60%),
+    linear-gradient(180deg, #14112a 0%, #0c0b18 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(168, 85, 247, 0.18), transparent 45%),
+    linear-gradient(0deg, rgba(34, 211, 238, 0.1), transparent 40%);
+  --theme-art-sidebar-border: rgba(192, 132, 252, 0.3);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(34, 211, 238, 0.08));
+  --theme-art-nav-accent: #c084fc;
+  --theme-art-composer-edge: rgba(192, 132, 252, 0.45);
+  --theme-art-composer-glow: rgba(168, 85, 247, 0.5);
+  --theme-art-cta-gradient: linear-gradient(135deg, #a855f7 0%, #8b5cf6 48%, #22d3ee 145%);
+  --theme-art-cta-ink: #0b0a16;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(168, 85, 247, 0.55);
+  --theme-art-selection-bg: rgba(192, 132, 252, 0.42);
+  --theme-art-selection-fg: #f8f5ff;
+  --theme-art-scene: url("/theme-art/glass-prism.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  background-color: #0b0a16;
+  background-image:
+    radial-gradient(90% 70% at 10% 0%, rgba(168, 85, 247, 0.3), transparent 60%),
+    radial-gradient(90% 70% at 95% 100%, rgba(34, 211, 238, 0.22), transparent 62%),
+    linear-gradient(180deg, #0d0c1a 0%, #13102a 52%, #090812 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Anime skins — drifting petals over the illustrated sky ──────────────── */
+
+html[data-theme-art="anime-sakura"] {
+  --theme-art-card-image:
+    radial-gradient(90% 70% at 85% 0%, rgba(255, 183, 222, 0.45), transparent 60%),
+    linear-gradient(180deg, #fff8fc 0%, #f4e9ff 100%);
+  --theme-art-scene: url("/theme-art/anime-sakura.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center;
+  --theme-art-scene-opacity: 0.85;
+  --theme-art-scene-motion: theme-art-sway 24s ease-in-out infinite alternate;
+}
+
+html[data-theme-art="anime-night-sakura"] {
+  --theme-art-card-image:
+    radial-gradient(90% 70% at 85% 0%, rgba(255, 127, 189, 0.35), transparent 60%),
+    linear-gradient(180deg, #241640 0%, #1b1133 100%);
+  --theme-art-scene: url("/theme-art/anime-sakura.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center;
+  --theme-art-scene-opacity: 0.62;
+  --theme-art-scene-motion: theme-art-sway 26s ease-in-out infinite alternate;
+}
+
+/* ── Catppuccin Mocha — pastel clouds, crescent moon, cats ───────────────── */
+
+html[data-theme-art="catppuccin-clouds"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.01em;
+  --theme-art-title-shadow: 0 0 20px rgba(203, 166, 247, 0.3);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 80% 0%, rgba(203, 166, 247, 0.32), transparent 62%),
+    radial-gradient(80% 70% at 15% 100%, rgba(137, 180, 250, 0.22), transparent 60%),
+    linear-gradient(180deg, #181825 0%, #1e1e2e 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(203, 166, 247, 0.18), transparent 42%),
+    linear-gradient(0deg, rgba(137, 180, 250, 0.14), transparent 38%);
+  --theme-art-sidebar-border: rgba(203, 166, 247, 0.28);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(203, 166, 247, 0.28), rgba(245, 194, 231, 0.1));
+  --theme-art-nav-accent: #cba6f7;
+  --theme-art-composer-edge: rgba(203, 166, 247, 0.42);
+  --theme-art-composer-glow: rgba(137, 180, 250, 0.45);
+  --theme-art-cta-gradient: linear-gradient(135deg, #f5c2e7 0%, #cba6f7 45%, #89b4fa 100%);
+  --theme-art-cta-ink: #1e1e2e;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(203, 166, 247, 0.5);
+  --theme-art-selection-bg: rgba(245, 194, 231, 0.55);
+  --theme-art-selection-fg: #1e1e2e;
+  --theme-art-scene: url("/theme-art/catppuccin-clouds.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-scene-motion: theme-art-sway 30s ease-in-out infinite alternate;
+  background-color: #14141f;
+  background-image:
+    radial-gradient(85% 55% at 12% 0%, rgba(203, 166, 247, 0.26), transparent 62%),
+    radial-gradient(75% 55% at 95% 8%, rgba(245, 194, 231, 0.2), transparent 60%),
+    linear-gradient(180deg, #11111b 0%, #181825 52%, #1e1e2e 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Catppuccin Latte — pastel cafe storefront, clouds, coffee ───────────── */
+
+html[data-theme-art="catppuccin-cafe"] {
+  color-scheme: light;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.01em;
+  --theme-art-title-shadow: none;
+  --theme-art-card-image:
+    radial-gradient(100% 80% at 85% 0%, rgba(234, 118, 203, 0.24), transparent 60%),
+    linear-gradient(180deg, #fafbff 0%, #eae9f4 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(203, 166, 247, 0.34), transparent 42%),
+    linear-gradient(0deg, rgba(245, 194, 231, 0.3), transparent 38%);
+  --theme-art-sidebar-border: rgba(168, 150, 210, 0.4);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(203, 166, 247, 0.45), rgba(245, 194, 231, 0.24));
+  --theme-art-nav-accent: #8839ef;
+  --theme-art-composer-edge: rgba(168, 150, 210, 0.55);
+  --theme-art-composer-glow: rgba(136, 57, 239, 0.3);
+  --theme-art-cta-gradient: linear-gradient(135deg, #9333ea 0%, #8839ef 55%, #6d28d9 100%);
+  --theme-art-cta-ink: #ffffff;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(136, 57, 239, 0.5);
+  --theme-art-selection-bg: rgba(234, 118, 203, 0.35);
+  --theme-art-selection-fg: #34243f;
+  --theme-art-scene: url("/theme-art/catppuccin-cafe.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  background-color: #f3f4fa;
+  background-image:
+    radial-gradient(85% 60% at 15% 0%, rgba(203, 166, 247, 0.28), transparent 60%),
+    radial-gradient(80% 55% at 95% 100%, rgba(245, 194, 231, 0.35), transparent 60%),
+    linear-gradient(180deg, #fafbff 0%, #eff1f5 52%, #e8eaf3 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Dracula — moonlit castle, bats, violet night ────────────────────────── */
+
+html[data-theme-art="dracula-castle"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.02em;
+  --theme-art-title-shadow: 0 0 24px rgba(189, 147, 249, 0.35);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 82% 0%, rgba(189, 147, 249, 0.32), transparent 62%),
+    linear-gradient(180deg, #232336 0%, #181824 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(189, 147, 249, 0.16), transparent 45%),
+    linear-gradient(0deg, rgba(80, 250, 123, 0.07), transparent 38%);
+  --theme-art-sidebar-border: rgba(189, 147, 249, 0.28);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(189, 147, 249, 0.26), rgba(255, 121, 198, 0.08));
+  --theme-art-nav-accent: #bd93f9;
+  --theme-art-composer-edge: rgba(189, 147, 249, 0.42);
+  --theme-art-composer-glow: rgba(189, 147, 249, 0.5);
+  --theme-art-cta-gradient: linear-gradient(135deg, #bd93f9 0%, #a371f7 55%, #ff79c6 135%);
+  --theme-art-cta-ink: #1e1f29;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(189, 147, 249, 0.5);
+  --theme-art-selection-bg: rgba(189, 147, 249, 0.42);
+  --theme-art-selection-fg: #fff7ff;
+  --theme-art-scene: url("/theme-art/dracula-castle.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  background-color: #15161f;
+  background-image:
+    radial-gradient(75% 55% at 80% 8%, rgba(189, 147, 249, 0.28), transparent 62%),
+    radial-gradient(80% 55% at 50% 110%, rgba(80, 250, 123, 0.08), transparent 62%),
+    linear-gradient(180deg, #181923 0%, #22232f 55%, #15161f 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Nord — aurora curtains, fjords, a lit cabin ─────────────────────────── */
+
+html[data-theme-art="nord-aurora"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --theme-art-title-tracking: -0.01em;
+  --theme-art-title-shadow: 0 0 20px rgba(136, 192, 208, 0.3);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 30% 0%, rgba(136, 192, 208, 0.28), transparent 62%),
+    radial-gradient(80% 70% at 85% 100%, rgba(163, 190, 140, 0.18), transparent 60%),
+    linear-gradient(180deg, #2b313c 0%, #20252e 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(136, 192, 208, 0.16), transparent 45%),
+    linear-gradient(0deg, rgba(163, 190, 140, 0.1), transparent 38%);
+  --theme-art-sidebar-border: rgba(136, 192, 208, 0.25);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(136, 192, 208, 0.24), rgba(163, 190, 140, 0.08));
+  --theme-art-nav-accent: #88c0d0;
+  --theme-art-composer-edge: rgba(136, 192, 208, 0.4);
+  --theme-art-composer-glow: rgba(136, 192, 208, 0.42);
+  --theme-art-cta-gradient: linear-gradient(135deg, #88c0d0 0%, #81a1c1 55%, #b48ead 140%);
+  --theme-art-cta-ink: #2e3440;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(136, 192, 208, 0.45);
+  --theme-art-selection-bg: rgba(136, 192, 208, 0.35);
+  --theme-art-selection-fg: #eceff4;
+  --theme-art-scene: url("/theme-art/nord-aurora.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-overlay:
+    radial-gradient(60% 42% at 28% 18%, rgba(163, 190, 140, 0.2), transparent 70%),
+    radial-gradient(55% 38% at 74% 12%, rgba(180, 142, 173, 0.2), transparent 70%);
+  --theme-art-overlay-motion: theme-art-aurora-pulse 16s ease-in-out infinite alternate;
+  background-color: #262c36;
+  background-image:
+    radial-gradient(90% 60% at 25% 0%, rgba(136, 192, 208, 0.22), transparent 62%),
+    radial-gradient(70% 50% at 85% 0%, rgba(163, 190, 140, 0.16), transparent 60%),
+    linear-gradient(180deg, #252b35 0%, #2e3440 55%, #262b34 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Rosé Pine — rose blooms, vines, drifting petals ─────────────────────── */
+
+html[data-theme-art="rose-pine-roses"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.015em;
+  --theme-art-title-shadow: 0 0 22px rgba(235, 111, 146, 0.28);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 20% 0%, rgba(235, 111, 146, 0.26), transparent 62%),
+    radial-gradient(80% 70% at 85% 100%, rgba(196, 167, 231, 0.2), transparent 60%),
+    linear-gradient(180deg, #2a273f 0%, #1f1d2e 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(235, 111, 146, 0.14), transparent 45%),
+    linear-gradient(0deg, rgba(196, 167, 231, 0.12), transparent 38%);
+  --theme-art-sidebar-border: rgba(235, 111, 146, 0.22);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(235, 111, 146, 0.24), rgba(196, 167, 231, 0.12));
+  --theme-art-nav-accent: #eb6f92;
+  --theme-art-composer-edge: rgba(235, 111, 146, 0.38);
+  --theme-art-composer-glow: rgba(235, 111, 146, 0.42);
+  --theme-art-cta-gradient: linear-gradient(135deg, #c4a7e7 0%, #eb6f92 100%);
+  --theme-art-cta-ink: #232136;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(235, 111, 146, 0.45);
+  --theme-art-selection-bg: rgba(235, 111, 146, 0.4);
+  --theme-art-selection-fg: #fff4f7;
+  --theme-art-scene: url("/theme-art/rose-pine-roses.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  background-color: #1c1a2b;
+  background-image:
+    radial-gradient(80% 55% at 85% 5%, rgba(196, 167, 231, 0.24), transparent 62%),
+    radial-gradient(85% 55% at 15% 100%, rgba(235, 111, 146, 0.26), transparent 62%),
+    linear-gradient(180deg, #1b1929 0%, #232136 52%, #2a2236 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Gruvbox Dark — striped desert sun, mesas, cacti ─────────────────────── */
+
+html[data-theme-art="gruvbox-sunset"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.02em;
+  --theme-art-title-shadow: 0 2px 18px rgba(250, 189, 47, 0.25);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 80% 100%, rgba(254, 128, 25, 0.3), transparent 62%),
+    linear-gradient(180deg, #332e29 0%, #282828 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(250, 189, 47, 0.12), transparent 45%),
+    linear-gradient(0deg, rgba(254, 128, 25, 0.12), transparent 38%);
+  --theme-art-sidebar-border: rgba(250, 189, 47, 0.22);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(250, 189, 47, 0.2), rgba(254, 128, 25, 0.08));
+  --theme-art-nav-accent: #fabd2f;
+  --theme-art-composer-edge: rgba(250, 189, 47, 0.38);
+  --theme-art-composer-glow: rgba(254, 128, 25, 0.45);
+  --theme-art-cta-gradient: linear-gradient(135deg, #ffd166 0%, #fabd2f 45%, #fe8019 100%);
+  --theme-art-cta-ink: #282828;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(254, 128, 25, 0.45);
+  --theme-art-selection-bg: rgba(250, 189, 47, 0.4);
+  --theme-art-selection-fg: #1d2021;
+  --theme-art-scene: url("/theme-art/gruvbox-sunset.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-overlay: repeating-linear-gradient(0deg, rgba(250, 189, 47, 0.035) 0 1px, transparent 1px 5px);
+  --theme-art-overlay-size: auto;
+  --theme-art-overlay-repeat: repeat;
+  background-color: #1e1c1a;
+  background-image:
+    radial-gradient(85% 60% at 70% 105%, rgba(254, 128, 25, 0.3), transparent 62%),
+    radial-gradient(70% 50% at 15% 0%, rgba(250, 189, 47, 0.14), transparent 60%),
+    linear-gradient(180deg, #221f1d 0%, #282828 55%, #1d2021 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Everforest Dark — misty pines, stag, fireflies ──────────────────────── */
+
+html[data-theme-art="everforest-forest"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.01em;
+  --theme-art-title-shadow: 0 0 20px rgba(167, 192, 128, 0.25);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 85% 0%, rgba(211, 198, 170, 0.2), transparent 62%),
+    radial-gradient(80% 70% at 20% 100%, rgba(131, 192, 146, 0.22), transparent 60%),
+    linear-gradient(180deg, #343f44 0%, #272e33 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(167, 192, 128, 0.14), transparent 45%),
+    linear-gradient(0deg, rgba(131, 192, 146, 0.1), transparent 38%);
+  --theme-art-sidebar-border: rgba(167, 192, 128, 0.22);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(167, 192, 128, 0.22), rgba(131, 192, 146, 0.08));
+  --theme-art-nav-accent: #a7c080;
+  --theme-art-composer-edge: rgba(167, 192, 128, 0.35);
+  --theme-art-composer-glow: rgba(131, 192, 146, 0.4);
+  --theme-art-cta-gradient: linear-gradient(135deg, #b8ce90 0%, #a7c080 50%, #83c092 100%);
+  --theme-art-cta-ink: #232a2e;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(167, 192, 128, 0.4);
+  --theme-art-selection-bg: rgba(167, 192, 128, 0.36);
+  --theme-art-selection-fg: #f0f3e8;
+  --theme-art-scene: url("/theme-art/everforest-forest.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  background-color: #232a2e;
+  background-image:
+    radial-gradient(80% 55% at 85% 5%, rgba(211, 198, 170, 0.16), transparent 60%),
+    radial-gradient(90% 60% at 50% 105%, rgba(131, 192, 146, 0.18), transparent 62%),
+    linear-gradient(180deg, #262e33 0%, #2d353b 55%, #20272b 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── One Dark — terminal window over a code-lit city ─────────────────────── */
+
+html[data-theme-art="one-dark-terminal"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--theme-mono);
+  --theme-art-title-tracking: 0.02em;
+  --theme-art-title-shadow: 0 0 20px rgba(97, 175, 239, 0.32);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 20% 0%, rgba(97, 175, 239, 0.26), transparent 62%),
+    linear-gradient(180deg, #2c313a 0%, #21252b 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(97, 175, 239, 0.14), transparent 45%),
+    linear-gradient(0deg, rgba(152, 195, 121, 0.1), transparent 38%);
+  --theme-art-sidebar-border: rgba(97, 175, 239, 0.26);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(97, 175, 239, 0.24), rgba(152, 195, 121, 0.08));
+  --theme-art-nav-accent: #61afef;
+  --theme-art-composer-edge: rgba(97, 175, 239, 0.4);
+  --theme-art-composer-glow: rgba(97, 175, 239, 0.45);
+  --theme-art-cta-gradient: linear-gradient(135deg, #61afef 0%, #56b6c2 100%);
+  --theme-art-cta-ink: #1b1f27;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(97, 175, 239, 0.45);
+  --theme-art-selection-bg: rgba(97, 175, 239, 0.36);
+  --theme-art-selection-fg: #f1f6ff;
+  --theme-art-scene: url("/theme-art/one-dark-terminal.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-overlay: repeating-linear-gradient(0deg, rgba(97, 175, 239, 0.035) 0 1px, transparent 1px 4px);
+  --theme-art-overlay-size: auto;
+  --theme-art-overlay-repeat: repeat;
+  background-color: #1f232a;
+  background-image:
+    radial-gradient(85% 60% at 20% 0%, rgba(97, 175, 239, 0.22), transparent 62%),
+    radial-gradient(80% 55% at 85% 100%, rgba(152, 195, 121, 0.12), transparent 62%),
+    linear-gradient(180deg, #232730 0%, #282c34 55%, #1d2026 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Ayu Mirage — amber moon over dunes, a small caravan ─────────────────── */
+
+html[data-theme-art="ayu-mirage-dunes"] {
+  color-scheme: dark;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.015em;
+  --theme-art-title-shadow: 0 0 22px rgba(255, 204, 102, 0.28);
+  --theme-art-card-image:
+    radial-gradient(90% 80% at 80% 100%, rgba(255, 204, 102, 0.28), transparent 62%),
+    linear-gradient(180deg, #2a3040 0%, #1b202b 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(115, 208, 255, 0.12), transparent 45%),
+    linear-gradient(0deg, rgba(255, 204, 102, 0.14), transparent 38%);
+  --theme-art-sidebar-border: rgba(255, 204, 102, 0.22);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(255, 204, 102, 0.2), rgba(115, 208, 255, 0.08));
+  --theme-art-nav-accent: #ffcc66;
+  --theme-art-composer-edge: rgba(255, 204, 102, 0.36);
+  --theme-art-composer-glow: rgba(255, 204, 102, 0.42);
+  --theme-art-cta-gradient: linear-gradient(135deg, #ffd47a 0%, #ffcc66 48%, #73d0ff 140%);
+  --theme-art-cta-ink: #1f2430;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(255, 204, 102, 0.4);
+  --theme-art-selection-bg: rgba(255, 204, 102, 0.55);
+  --theme-art-selection-fg: #1f2430;
+  --theme-art-scene: url("/theme-art/ayu-mirage-dunes.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  background-color: #181c26;
+  background-image:
+    radial-gradient(85% 60% at 75% 100%, rgba(255, 204, 102, 0.28), transparent 62%),
+    radial-gradient(70% 50% at 10% 0%, rgba(115, 208, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, #191d27 0%, #1f2430 55%, #242936 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* ── Solarized Light — geometric sun, paper planes, paper hills ──────────── */
+
+html[data-theme-art="solarized-paper"] {
+  color-scheme: light;
+  --theme-art-title-font: var(--font-serif), var(--font-hangul), Georgia, serif;
+  --theme-art-title-tracking: 0.01em;
+  --theme-art-title-shadow: none;
+  --theme-art-card-image:
+    radial-gradient(100% 80% at 85% 0%, rgba(232, 201, 121, 0.4), transparent 60%),
+    linear-gradient(180deg, #fdf8e9 0%, #eee8d5 100%);
+  --theme-art-sidebar-image:
+    linear-gradient(180deg, rgba(232, 201, 121, 0.32), transparent 42%),
+    linear-gradient(0deg, rgba(38, 139, 210, 0.12), transparent 38%);
+  --theme-art-sidebar-border: rgba(181, 137, 0, 0.3);
+  --theme-art-nav-bg: linear-gradient(90deg, rgba(38, 139, 210, 0.16), rgba(181, 137, 0, 0.1));
+  --theme-art-nav-accent: #268bd2;
+  --theme-art-composer-edge: rgba(181, 137, 0, 0.4);
+  --theme-art-composer-glow: rgba(38, 139, 210, 0.28);
+  --theme-art-cta-gradient: linear-gradient(135deg, #2b8cc4 0%, #268bd2 55%, #1b6fa3 100%);
+  --theme-art-cta-ink: #fdf6e3;
+  --theme-art-cta-shadow: 0 10px 26px -14px rgba(38, 139, 210, 0.4);
+  --theme-art-selection-bg: rgba(181, 137, 0, 0.28);
+  --theme-art-selection-fg: #073642;
+  --theme-art-scene: url("/theme-art/solarized-paper.svg");
+  --theme-art-scene-size: cover;
+  --theme-art-scene-pos: center bottom;
+  --theme-art-overlay:
+    repeating-linear-gradient(0deg, rgba(38, 139, 210, 0.05) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(38, 139, 210, 0.05) 0 1px, transparent 1px 44px);
+  --theme-art-overlay-size: auto;
+  --theme-art-overlay-repeat: repeat;
+  --theme-art-overlay-opacity: 0.8;
+  background-color: #fbf4df;
+  background-image:
+    radial-gradient(85% 60% at 90% 0%, rgba(232, 201, 121, 0.35), transparent 60%),
+    radial-gradient(70% 50% at 10% 100%, rgba(38, 139, 210, 0.12), transparent 60%),
+    linear-gradient(180deg, #fef9ea 0%, #fdf6e3 55%, #f6efdb 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}

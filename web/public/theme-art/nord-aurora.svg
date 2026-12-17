@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <filter id="no-blur" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <linearGradient id="no-aurora-a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#88c0d0" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#a3be8c"/>
+      <stop offset="0.48" stop-color="#88c0d0"/>
+      <stop offset="0.76" stop-color="#b48ead"/>
+      <stop offset="1" stop-color="#b48ead" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="no-aurora-b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a3be8c" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#a3be8c"/>
+      <stop offset="0.62" stop-color="#88c0d0"/>
+      <stop offset="0.86" stop-color="#b48ead" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#b48ead" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="no-aurora-c" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#88c0d0" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8fbcbb"/>
+      <stop offset="1" stop-color="#a3be8c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="no-mount-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4252"/>
+      <stop offset="1" stop-color="#2e3440"/>
+    </linearGradient>
+    <linearGradient id="no-mount-near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b303b"/>
+      <stop offset="1" stop-color="#191d25"/>
+    </linearGradient>
+    <linearGradient id="no-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#242a34"/>
+      <stop offset="1" stop-color="#171b22"/>
+    </linearGradient>
+    <radialGradient id="no-window" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ebcb8b" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ebcb8b" stop-opacity="0"/>
+    </radialGradient>
+    <g id="no-pine">
+      <path d="M0,-120 L30,-62 L16,-62 L40,-26 L20,-26 L48,6 L-48,6 L-20,-26 L-40,-26 L-16,-62 L-30,-62 Z" fill="#1b2028"/>
+    </g>
+  </defs>
+
+  <!-- Aurora curtains -->
+  <g filter="url(#no-blur)" fill="none" stroke-linecap="round">
+    <path d="M-60,440 C250,260 460,190 740,236 C1000,280 1120,124 1380,134 C1500,138 1580,94 1660,62" stroke="url(#no-aurora-a)" stroke-width="126" opacity="0.42"/>
+    <path d="M-60,360 C220,196 500,96 760,154 C1000,210 1160,54 1420,74 C1520,82 1584,42 1660,14" stroke="url(#no-aurora-b)" stroke-width="74" opacity="0.4"/>
+    <path d="M-60,520 C280,384 480,304 780,334 C1040,360 1180,224 1440,234 C1540,238 1604,204 1660,174" stroke="url(#no-aurora-a)" stroke-width="92" opacity="0.24"/>
+    <path d="M300,470 C360,360 470,300 620,306 C760,312 840,240 980,214" stroke="url(#no-aurora-c)" stroke-width="46" opacity="0.3"/>
+  </g>
+  <!-- Bright cores of the curtains -->
+  <g fill="none" stroke-linecap="round" opacity="0.14">
+    <path d="M60,400 C300,266 500,196 760,230 C1010,262 1130,116 1380,124" stroke="#d8dee9" stroke-width="3.5"/>
+    <path d="M140,330 C360,214 560,130 780,162 C1010,196 1160,64 1400,80" stroke="#eceff4" stroke-width="2.5"/>
+  </g>
+
+  <!-- Stars -->
+  <g fill="#eceff4">
+    <circle cx="360" cy="110" r="2.6" opacity="0.65"/>
+    <circle cx="540" cy="220" r="2" opacity="0.5"/>
+    <circle cx="700" cy="90" r="2.4" opacity="0.6"/>
+    <circle cx="880" cy="270" r="2" opacity="0.45"/>
+    <circle cx="1040" cy="150" r="2.6" opacity="0.55"/>
+    <circle cx="1240" cy="60" r="2.2" opacity="0.5"/>
+    <circle cx="1480" cy="230" r="2" opacity="0.45"/>
+    <circle cx="1560" cy="420" r="2" opacity="0.4"/>
+    <circle cx="430" cy="560" r="1.8" opacity="0.35"/>
+    <circle cx="1160" cy="440" r="1.8" opacity="0.35"/>
+  </g>
+  <g fill="#88c0d0">
+    <path d="M760,320 l2.4,6.6 6.6,2.4 -6.6,2.4 -2.4,6.6 -2.4,-6.6 -6.6,-2.4 6.6,-2.4 Z" opacity="0.5"/>
+    <path d="M1330,320 l2,5.6 5.6,2 -5.6,2 -2,5.6 -2,-5.6 -5.6,-2 5.6,-2 Z" opacity="0.4"/>
+  </g>
+
+  <!-- Far mountain range -->
+  <path d="M0,782 L120,716 L240,760 L360,690 L470,746 L600,662 L720,740 L850,682 L980,752 L1100,696 L1240,758 L1380,704 L1500,762 L1600,718 L1600,1000 L0,1000 Z" fill="url(#no-mount-far)"/>
+  <g fill="#d8dee9" opacity="0.62">
+    <path d="M342,710 L360,690 L382,714 L368,708 L360,718 L350,708 Z"/>
+    <path d="M578,692 L600,662 L626,694 L610,686 L600,700 L588,688 Z"/>
+    <path d="M830,706 L850,682 L874,710 L860,702 L850,714 L840,704 Z"/>
+    <path d="M1078,718 L1100,696 L1124,720 L1110,712 L1100,724 L1088,714 Z"/>
+    <path d="M1360,724 L1380,704 L1400,726 L1388,720 L1380,730 L1370,720 Z"/>
+  </g>
+  <!-- Snow line mist -->
+  <g fill="#d8dee9" opacity="0.05">
+    <ellipse cx="800" cy="790" rx="820" ry="46"/>
+    <ellipse cx="500" cy="820" rx="420" ry="30"/>
+  </g>
+
+  <!-- Near ridge and pines -->
+  <path d="M0,900 L160,836 L330,886 L500,812 L660,884 L820,834 L980,896 L1140,838 L1300,894 L1450,846 L1600,890 L1600,1000 L0,1000 Z" fill="url(#no-mount-near)"/>
+  <use href="#no-pine" transform="translate(300 894) scale(1.05)"/>
+  <use href="#no-pine" transform="translate(378 902) scale(0.72)"/>
+  <use href="#no-pine" transform="translate(456 898) scale(0.86)"/>
+  <use href="#no-pine" transform="translate(1484 900) scale(0.9)"/>
+  <use href="#no-pine" transform="translate(1560 906) scale(0.66)"/>
+  <use href="#no-pine" transform="translate(1060 908) scale(0.58)"/>
+
+  <!-- Nordic cabin with a lit window -->
+  <g>
+    <circle cx="1206" cy="836" r="56" fill="url(#no-window)"/>
+    <rect x="1162" y="824" width="88" height="50" fill="#3a2a30"/>
+    <path d="M1146,828 L1206,786 L1266,828 Z" fill="#d8dee9" opacity="0.82"/>
+    <path d="M1146,828 L1206,786 L1266,828" fill="none" stroke="#eceff4" stroke-width="2" opacity="0.5"/>
+    <rect x="1188" y="838" width="22" height="20" rx="2" fill="#ebcb8b" opacity="0.95"/>
+    <rect x="1220" y="846" width="16" height="28" fill="#2a1e23"/>
+    <path d="M1240,808 V770" stroke="#2b303b" stroke-width="2.5" opacity="0.7"/>
+    <g fill="none" stroke="#d8dee9" stroke-width="4" stroke-linecap="round" opacity="0.18">
+      <path d="M1246,762 C1240,746 1256,734 1250,718"/>
+    </g>
+  </g>
+
+  <!-- Fjord water -->
+  <path d="M0,912 H1600 V1000 H0 Z" fill="url(#no-water)"/>
+  <path d="M0,912 H1600" stroke="#4c566a" stroke-width="2" opacity="0.4"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M180,940 H520" stroke="#88c0d0" stroke-width="3" opacity="0.12"/>
+    <path d="M700,956 H1120" stroke="#a3be8c" stroke-width="3" opacity="0.1"/>
+    <path d="M1180,932 H1560" stroke="#88c0d0" stroke-width="3" opacity="0.12"/>
+    <path d="M420,978 H820" stroke="#d8dee9" stroke-width="2" opacity="0.09"/>
+    <path d="M980,984 H1400" stroke="#88c0d0" stroke-width="2" opacity="0.09"/>
+  </g>
+  <g fill="#ebcb8b" opacity="0.12">
+    <rect x="1188" y="932" width="22" height="34" rx="2"/>
+    <rect x="1188" y="922" width="22" height="10" rx="2" opacity="0.5"/>
+  </g>
+</svg>

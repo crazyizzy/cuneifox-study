@@ -1,0 +1,296 @@
+/*
+ * Anime / sakura skin for Cuneifox.
+ *
+ * The class is applied to <html> in the root layout so the look survives theme
+ * switches and hydration. The original palettes still provide the light/dark
+ * switch; this file layers a pastel daytime and a neon night-time variant on
+ * top without changing any layout, routes, or interaction contracts.
+ */
+
+html.anime {
+  color-scheme: light;
+  --font-cute: var(--font-anime), var(--font-sans), "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  background-color: #ffeaf6;
+  background-image: url("/anime/anime-sky-light.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+html.anime.dark {
+  color-scheme: dark;
+  background-color: #1b1133;
+  background-image: url("/anime/anime-sky-dark.svg");
+}
+
+/* The [data-ui-layout] arm outranks the layout-specific palette overrides in
+   modern.css; the plain arm keeps the skin complete before the layout
+   attribute is painted. */
+:root.anime,
+:root.anime[data-ui-layout] {
+  --background: rgba(255, 247, 252, 0.72);
+  --foreground: #3c234c;
+  --card: rgba(255, 252, 254, 0.93);
+  --card-foreground: #3c234c;
+  --popover: rgba(255, 249, 254, 0.98);
+  --popover-foreground: #3c234c;
+  --primary: #d93c84;
+  --primary-foreground: #fff6fb;
+  --secondary: rgba(255, 233, 246, 0.82);
+  --secondary-foreground: #523163;
+  --muted: rgba(248, 231, 247, 0.82);
+  --muted-foreground: #84679a;
+  --accent: rgba(241, 217, 255, 0.84);
+  --accent-foreground: #4d2d64;
+  --destructive: #df546b;
+  --destructive-foreground: #fff7f9;
+  --border: rgba(232, 177, 218, 0.55);
+  --input: rgba(244, 213, 234, 0.9);
+  --ring: #ff83bf;
+  --overlay: rgba(53, 28, 73, 0.36);
+  --success: #3e9b7c;
+  --success-foreground: #1e5f4a;
+  --success-surface: rgba(221, 247, 237, 0.9);
+  --warning: #bb7a22;
+  --warning-foreground: #7b4e11;
+  --warning-surface: rgba(255, 244, 220, 0.9);
+  --info: #5b7fd6;
+  --info-foreground: #2a468c;
+  --info-surface: rgba(229, 238, 255, 0.9);
+  --surface-raised: rgba(255, 251, 254, 0.98);
+  --shadow-raised: 0 20px 48px rgba(204, 102, 168, 0.2),
+    0 4px 14px rgba(142, 111, 230, 0.12);
+  --dt-ink: 60 35 76;
+  --dt-shadow-xs: 0 0 0 1px rgb(245 196 225 / 0.35), 0 1px 2px rgb(186 103 164 / 0.08);
+  --dt-shadow-sm: 0 0 0 1px rgb(245 196 225 / 0.4), 0 2px 5px rgb(186 103 164 / 0.1),
+    0 8px 18px -8px rgb(167 115 222 / 0.14);
+  --dt-shadow-md: 0 0 0 1px rgb(245 196 225 / 0.4), 0 4px 10px rgb(186 103 164 / 0.12),
+    0 14px 30px -10px rgb(167 115 222 / 0.22);
+  --dt-radius-sm: 10px;
+  --dt-radius-md: 14px;
+  --dt-radius-lg: 20px;
+  --dt-page-title-font: var(--font-anime), var(--font-serif), serif;
+  --anime-nav-active: linear-gradient(90deg, rgba(255, 150, 205, 0.34),
+      rgba(185, 152, 255, 0.22));
+}
+
+:root.anime.dark,
+:root.anime.dark[data-ui-layout] {
+  --background: rgba(25, 14, 43, 0.74);
+  --foreground: #fbe7ff;
+  --card: rgba(45, 28, 68, 0.9);
+  --card-foreground: #fbe7ff;
+  --popover: rgba(36, 22, 58, 0.98);
+  --popover-foreground: #fbe7ff;
+  --primary: #ff7fbd;
+  --primary-foreground: #2c123f;
+  --secondary: rgba(41, 24, 65, 0.82);
+  --secondary-foreground: #f5dcff;
+  --muted: rgba(53, 32, 78, 0.82);
+  --muted-foreground: #cdb3e9;
+  --accent: rgba(91, 57, 122, 0.78);
+  --accent-foreground: #ffeaff;
+  --destructive: #ff7a93;
+  --destructive-foreground: #2a0e22;
+  --border: rgba(255, 181, 229, 0.24);
+  --input: rgba(60, 36, 86, 0.9);
+  --ring: #ff9acb;
+  --overlay: rgba(8, 4, 18, 0.65);
+  --success: #7ddcb7;
+  --success-foreground: #d6fff3;
+  --success-surface: rgba(43, 107, 86, 0.3);
+  --warning: #ffcb7a;
+  --warning-foreground: #ffe9bb;
+  --warning-surface: rgba(111, 75, 25, 0.35);
+  --info: #9dc1ff;
+  --info-foreground: #e0edff;
+  --info-surface: rgba(54, 75, 123, 0.38);
+  --surface-raised: rgba(43, 27, 66, 0.98);
+  --shadow-raised: 0 22px 54px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 127, 189, 0.12);
+  --dt-ink: 251 231 255;
+  --dt-shadow-xs: 0 0 0 1px rgb(255 181 229 / 0.1), 0 1px 2px rgb(0 0 0 / 0.28);
+  --dt-shadow-sm: 0 0 0 1px rgb(255 181 229 / 0.12), 0 2px 5px rgb(0 0 0 / 0.3),
+    0 8px 18px -8px rgb(0 0 0 / 0.4);
+  --dt-shadow-md: 0 0 0 1px rgb(255 181 229 / 0.14), 0 4px 10px rgb(0 0 0 / 0.32),
+    0 14px 30px -10px rgb(0 0 0 / 0.48);
+  --dt-radius-sm: 10px;
+  --dt-radius-md: 14px;
+  --dt-radius-lg: 20px;
+  --dt-page-title-font: var(--font-anime), var(--font-serif), serif;
+  --anime-nav-active: linear-gradient(90deg, rgba(255, 127, 189, 0.24),
+      rgba(166, 135, 255, 0.18));
+}
+
+html.anime body {
+  background: transparent !important;
+  font-family: var(--font-cute);
+}
+
+:root.anime .font-sans,
+:root.anime button,
+:root.anime input,
+:root.anime textarea,
+:root.anime select {
+  font-family: var(--font-cute);
+}
+
+:root.anime ::selection {
+  background: rgba(255, 153, 205, 0.55);
+  color: #3c234c;
+}
+
+:root.anime.dark ::selection {
+  background: rgba(255, 127, 189, 0.45);
+  color: #fff2ff;
+}
+
+:root.anime * {
+  scrollbar-color: rgba(255, 138, 196, 0.7) transparent;
+}
+
+:root.anime ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 138, 196, 0.85), rgba(172, 136, 255, 0.85));
+  border-radius: 999px;
+}
+
+:root.anime .dt-product-sidebar {
+  --dt-nav-radius: 11px;
+  background: linear-gradient(180deg, rgba(255, 241, 251, 0.88), rgba(241, 231, 255, 0.86));
+  border-right: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 8px 0 32px rgba(218, 124, 191, 0.14);
+}
+
+:root.anime.dark .dt-product-sidebar {
+  background: linear-gradient(180deg, rgba(42, 25, 68, 0.88), rgba(28, 16, 50, 0.84));
+  border-right: 1px solid rgba(255, 180, 230, 0.16);
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
+}
+
+:root.anime .dt-navigation-row.is-active {
+  background: var(--anime-nav-active);
+  box-shadow: inset 3px 0 0 var(--primary);
+  font-weight: 600;
+}
+
+:root.anime .dt-new-conversation {
+  background: linear-gradient(135deg, #d73d88, #8b62ef);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff7fc;
+  font-weight: 600;
+  box-shadow: 0 12px 26px -12px rgba(215, 61, 136, 0.65),
+    0 4px 12px rgba(139, 98, 239, 0.2);
+}
+
+:root.anime .dt-new-conversation:hover {
+  background: linear-gradient(135deg, #e04b95, #9870f6);
+  box-shadow: 0 16px 32px -12px rgba(215, 61, 136, 0.75),
+    0 6px 16px rgba(139, 98, 239, 0.26);
+}
+
+:root.anime .dt-new-conversation > svg {
+  opacity: 1;
+}
+
+:root.anime .surface-card {
+  border-radius: 24px;
+  border-color: var(--border);
+  background-color: var(--card);
+  box-shadow: var(--shadow-raised);
+}
+
+:root.anime .dt-composer-surface {
+  border-radius: 28px !important;
+  border: 1.5px solid rgba(244, 166, 212, 0.75) !important;
+  background: var(--card) !important;
+  box-shadow: 0 16px 42px -20px rgba(204, 92, 161, 0.55),
+    0 5px 14px rgba(157, 122, 234, 0.16) !important;
+}
+
+:root.anime.dark .dt-composer-surface {
+  border-color: rgba(255, 164, 218, 0.36) !important;
+  box-shadow: 0 16px 42px -20px rgba(0, 0, 0, 0.6),
+    0 5px 16px rgba(255, 127, 189, 0.14) !important;
+}
+
+:root.anime .dt-composer-surface:focus-within {
+  border-color: var(--ring) !important;
+  box-shadow: 0 18px 46px -20px rgba(255, 111, 181, 0.55),
+    0 0 0 4px rgba(255, 146, 203, 0.16) !important;
+}
+
+:root.anime .btn-primary,
+:root.anime .dt-btn-primary {
+  border-color: transparent !important;
+  background-image: linear-gradient(135deg, #d83b86, #8e62f3) !important;
+  color: #fff8fe !important;
+  box-shadow: 0 10px 24px -12px rgba(216, 59, 134, 0.6),
+    0 3px 10px rgba(142, 98, 243, 0.18);
+}
+
+:root.anime [data-turn-bubble="true"] {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 221, 242, 0.95), rgba(236, 222, 255, 0.95)) !important;
+  box-shadow: 0 10px 24px -14px rgba(207, 92, 160, 0.45);
+}
+
+:root.anime.dark [data-turn-bubble="true"] {
+  border-color: rgba(255, 180, 230, 0.2);
+  background: linear-gradient(135deg, rgba(91, 49, 119, 0.82), rgba(63, 37, 96, 0.86)) !important;
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.5);
+}
+
+/* Swap the plain greeting mark for the anime mascot and give the greeting a
+   light-novel title gradient. The brand logo stays in the sidebar. */
+.anime-only {
+  display: none;
+}
+
+:root.anime .anime-only {
+  display: block !important;
+}
+
+:root.anime .anime-hide {
+  display: none !important;
+}
+
+:root.anime .anime-mascot {
+  animation: anime-mascot-bob 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(255, 123, 185, 0.35));
+  transform-origin: 50% 90%;
+}
+
+:root.anime .dt-anime-welcome h1 {
+  background: linear-gradient(100deg, #5e2c84 0%, #c53a86 38%, #ff7db9 62%, #8c6bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 18px rgba(255, 125, 190, 0.25);
+}
+
+:root.anime.dark .dt-anime-welcome h1 {
+  background: linear-gradient(100deg, #ffe5ff 0%, #ff92c8 50%, #b9a1ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes anime-mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.anime .anime-mascot {
+    animation: none;
+  }
+}

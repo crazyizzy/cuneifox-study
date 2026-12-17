@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "fox-pet",
+  "name": "Pet fox",
+  "description": "A sleepable fox companion that lives in the app shell. Click the fox to send it to sleep or wake it up.",
+  "kind": "feature",
+  "icon": "sparkles",
+  "order": 50,
+  "wired": false,
+  "installed": false,
+  "link_only": true,
+  "toggleable": false,
+  "tools": [],
+  "href": null
+}

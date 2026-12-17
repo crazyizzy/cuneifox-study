@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 313" width="1600" height="313">
+  <defs>
+    <linearGradient id="inkLock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB05C"/>
+      <stop offset="1" stop-color="#F27C2B"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(20 0) scale(0.63)">
+
+  <defs>
+    <mask id="cut">
+      <rect width="512" height="512" fill="#000"/>
+      <!-- black silhouette: ears, head, cheek tufts -->
+      <g fill="#fff">
+        <path d="M118 252 L142 92 C144 84 152 80 160 84 L282 176 Z"/>
+        <path d="M394 252 L370 92 C368 84 360 80 352 84 L230 176 Z"/>
+        <path d="M256 176 C326 176 380 210 394 264 C404 304 402 340 388 374 C372 412 324 436 256 436 C188 436 140 412 124 374 C110 340 108 304 118 264 C132 210 186 176 256 176 Z"/>
+        <path d="M124 322 C104 330 86 342 72 356 L104 360 L86 378 L124 384 Z"/>
+        <path d="M388 322 C408 330 426 342 440 356 L408 360 L426 378 L388 384 Z"/>
+      </g>
+      <!-- cutouts: inner ears, blaze, eyes, nose, mouth -->
+      <g fill="#000">
+        <path d="M152 212 L162 128 C163 122 168 120 173 123 L250 176 Z"/>
+        <path d="M360 212 L350 128 C349 122 344 120 339 123 L262 176 Z"/>
+        <path d="M256 196 C242 218 240 234 256 252 C272 234 270 218 256 196 Z"/>
+        <ellipse cx="200" cy="292" rx="19" ry="23"/>
+        <ellipse cx="312" cy="292" rx="19" ry="23"/>
+        <path d="M236 340 C236 331 245 327 256 327 C267 327 276 331 276 340 C276 350 266 356 256 356 C246 356 236 350 236 340 Z"/>
+      </g>
+      <g fill="none" stroke="#000" stroke-width="8" stroke-linecap="round">
+        <path d="M256 356 L256 370 M256 370 C247 383 234 385 224 377 M256 370 C265 383 278 385 288 377"/>
+      </g>
+      <!-- eye highlights stay black? remove so eyes read solid cutouts -->
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="#000" mask="url(#cut)"/>
+
+  </g>
+  <text x="1000" y="232" text-anchor="middle" font-family="Comfortaa" font-weight="600" font-size="232" letter-spacing="-3" fill="#000000" stroke="#000000" stroke-width="10" stroke-linejoin="round" paint-order="stroke">Cuneifox</text>
+</svg>

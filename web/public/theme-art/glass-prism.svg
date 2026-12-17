@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="gp-glass-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c084fc" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="gp-glass-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="gp-glass-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0abfc" stop-opacity="0.66"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="gp-beam-a" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c084fc" stop-opacity="0.16"/>
+      <stop offset="0.6" stop-color="#c084fc" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gp-beam-b" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity="0.14"/>
+      <stop offset="0.6" stop-color="#67e8f9" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gp-beam-c" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0abfc" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#f0abfc" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gp-orb" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e9d5ff" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#a855f7" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gp-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f3ff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#f5f3ff" stop-opacity="0.1"/>
+    </linearGradient>
+    <g id="gp-shard">
+      <path d="M-46,0 L-38,-152 L0,-236 L38,-152 L46,0 Z" fill="url(#gp-glass-a)"/>
+      <path d="M-46,0 L-38,-152 L0,-236 L-16,-118 L-18,0 Z" fill="#f5f3ff" opacity="0.16"/>
+      <path d="M46,0 L38,-152 L0,-236 L16,-112 L20,0 Z" fill="url(#gp-glass-b)" opacity="0.7"/>
+      <path d="M-46,0 L-38,-152 L0,-236 L38,-152 L46,0" fill="none" stroke="url(#gp-edge)" stroke-width="2"/>
+      <path d="M0,-236 L-16,-118 L-18,0" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.4"/>
+      <path d="M0,-236 L16,-112 L20,0" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4"/>
+    </g>
+    <g id="gp-shard-small">
+      <path d="M-30,0 L-24,-98 L0,-152 L24,-98 L30,0 Z" fill="url(#gp-glass-c)"/>
+      <path d="M-30,0 L-24,-98 L0,-152 L-10,-74 L-12,0 Z" fill="#f5f3ff" opacity="0.16"/>
+      <path d="M30,0 L24,-98 L0,-152 L12,-70 L14,0 Z" fill="url(#gp-glass-b)" opacity="0.65"/>
+      <path d="M-30,0 L-24,-98 L0,-152 L24,-98 L30,0" fill="none" stroke="url(#gp-edge)" stroke-width="1.6"/>
+    </g>
+  </defs>
+
+  <!-- Refracted light fanning from the upper right -->
+  <g>
+    <path d="M1600,60 L1600,240 L520,1000 L300,1000 Z" fill="url(#gp-beam-a)"/>
+    <path d="M1600,150 L1600,280 L840,1000 L660,1000 Z" fill="url(#gp-beam-b)"/>
+    <path d="M1600,20 L1600,100 L980,1000 L880,1000 Z" fill="url(#gp-beam-c)"/>
+    <path d="M1600,260 L1600,330 L1180,1000 L1060,1000 Z" fill="url(#gp-beam-a)" opacity="0.6"/>
+  </g>
+
+  <!-- Translucent floating panes -->
+  <g fill="#f5f3ff" opacity="0.035" stroke="#f5f3ff" stroke-opacity="0.18" stroke-width="1.5">
+    <path d="M620,330 L900,388 L860,760 L580,702 Z"/>
+    <path d="M960,180 L1180,224 L1144,560 L924,516 Z"/>
+  </g>
+
+  <!-- Soft prismatic bokeh -->
+  <circle cx="1120" cy="360" r="180" fill="url(#gp-orb)" opacity="0.6"/>
+  <circle cx="480" cy="540" r="140" fill="url(#gp-orb)" opacity="0.4"/>
+  <circle cx="1400" cy="700" r="180" fill="url(#gp-orb)" opacity="0.45"/>
+
+  <!-- Crystal clusters -->
+  <g>
+    <use href="#gp-shard" transform="translate(300 1004) scale(1.3) rotate(-8)"/>
+    <use href="#gp-shard" transform="translate(392 1004) scale(1.72) rotate(4)" opacity="0.92"/>
+    <use href="#gp-shard-small" transform="translate(476 1004) scale(1.24) rotate(14)"/>
+    <use href="#gp-shard-small" transform="translate(226 1004) scale(0.92) rotate(-18)"/>
+    <use href="#gp-shard" transform="translate(560 1004) scale(0.64) rotate(20)" opacity="0.7"/>
+  </g>
+  <g>
+    <use href="#gp-shard" transform="translate(1330 1004) scale(1.42) rotate(10)"/>
+    <use href="#gp-shard" transform="translate(1428 1004) scale(1.02) rotate(-6)" opacity="0.9"/>
+    <use href="#gp-shard-small" transform="translate(1224 1004) scale(1.18) rotate(-14)"/>
+    <use href="#gp-shard-small" transform="translate(1518 1004) scale(0.86) rotate(16)"/>
+    <use href="#gp-shard" transform="translate(1120 1004) scale(0.62) rotate(-22)" opacity="0.72"/>
+  </g>
+  <g opacity="0.45">
+    <use href="#gp-shard" transform="translate(760 1004) scale(0.72) rotate(-4)"/>
+    <use href="#gp-shard-small" transform="translate(852 1004) scale(0.8) rotate(12)"/>
+  </g>
+
+  <!-- Floating facets -->
+  <g>
+    <path d="M1040,300 l20,26 -20,26 -20,-26 Z" fill="#c084fc" opacity="0.28"/>
+    <path d="M720,200 l13,17 -13,17 -13,-17 Z" fill="#67e8f9" opacity="0.26"/>
+    <path d="M1500,470 l16,21 -16,21 -16,-21 Z" fill="#f0abfc" opacity="0.22"/>
+    <path d="M520,330 l10,13 -10,13 -10,-13 Z" fill="#c084fc" opacity="0.2"/>
+    <circle cx="900" cy="470" r="3" fill="#e9d5ff" opacity="0.5"/>
+    <circle cx="1280" cy="560" r="2.5" fill="#a5f3fc" opacity="0.45"/>
+    <circle cx="660" cy="760" r="2.5" fill="#f0abfc" opacity="0.4"/>
+  </g>
+</svg>

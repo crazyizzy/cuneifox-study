@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="cc-cloud-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5c2e7" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#cba6f7" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="cc-cloud-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cba6f7" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#89b4fa" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="cc-cloud-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#89b4fa" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#a6e3a1" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="cc-cloud-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5c2e7" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f9e2af" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="cc-moon-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f9e2af" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#cba6f7" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#cba6f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cc-shoot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5c2e7" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff7fb" stop-opacity="0.7"/>
+    </linearGradient>
+    <mask id="cc-moon-cut">
+      <rect width="1600" height="1000" fill="#ffffff"/>
+      <circle cx="1354" cy="168" r="62" fill="#000000"/>
+    </mask>
+    <g id="cc-cloud">
+      <circle cx="-120" cy="-42" r="68"/>
+      <circle cx="-28" cy="-84" r="96"/>
+      <circle cx="68" cy="-62" r="82"/>
+      <circle cx="142" cy="-30" r="56"/>
+      <rect x="-192" y="-34" width="360" height="74" rx="37"/>
+    </g>
+    <!-- Sitting cat: body, tail, head with ears, tiny face -->
+    <g id="cc-cat-sit">
+      <path d="M26,-16 C72,-12 82,-46 58,-60 C48,-66 38,-60 42,-50" fill="none" stroke="#171622" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-34,0 C-42,-38 -28,-70 -6,-78 C16,-86 38,-58 32,-14 C30,0 -30,0 -34,0 Z" fill="#171622"/>
+      <ellipse cx="-2" cy="-46" rx="16" ry="24" fill="#cba6f7" opacity="0.22"/>
+      <path d="M-30,-114 L-34,-146 L-8,-126 Z" fill="#171622"/>
+      <path d="M12,-122 L34,-144 L30,-106 Z" fill="#171622"/>
+      <path d="M-26,-118 L-28,-136 L-14,-124 Z" fill="#f5c2e7" opacity="0.6"/>
+      <path d="M16,-122 L29,-134 L27,-113 Z" fill="#f5c2e7" opacity="0.6"/>
+      <circle cx="-4" cy="-96" r="31" fill="#171622"/>
+      <ellipse cx="-15" cy="-99" rx="4" ry="5" fill="#cba6f7"/>
+      <ellipse cx="7" cy="-99" rx="4" ry="5" fill="#cba6f7"/>
+      <path d="M-6,-87 L2,-87 L-2,-82 Z" fill="#f5c2e7" opacity="0.9"/>
+      <g stroke="#f5c2e7" stroke-width="1.4" stroke-linecap="round" opacity="0.5">
+        <path d="M-22,-88 L-38,-84"/>
+        <path d="M-22,-83 L-38,-78"/>
+        <path d="M14,-88 L30,-84"/>
+        <path d="M14,-83 L30,-78"/>
+      </g>
+    </g>
+    <!-- Curled sleeping cat -->
+    <g id="cc-cat-sleep">
+      <ellipse cx="0" cy="-34" rx="66" ry="35" fill="#171622"/>
+      <path d="M-56,-22 C-34,12 40,14 72,-6" fill="none" stroke="#171622" stroke-width="13" stroke-linecap="round"/>
+      <path d="M40,-58 L46,-82 L62,-62 Z" fill="#171622"/>
+      <path d="M68,-58 L84,-76 L80,-48 Z" fill="#171622"/>
+      <circle cx="58" cy="-36" r="27" fill="#171622"/>
+      <path d="M46,-38 C50,-33 56,-33 60,-38" fill="none" stroke="#cba6f7" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M64,-32 L70,-32 L67,-28 Z" fill="#f5c2e7" opacity="0.85"/>
+      <ellipse cx="22" cy="-52" rx="26" ry="15" fill="#cba6f7" opacity="0.16"/>
+      <path d="M-46,-48 C-62,-58 -76,-52 -82,-38" fill="none" stroke="#171622" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </defs>
+
+  <!-- Crescent moon and halo -->
+  <circle cx="1320" cy="196" r="200" fill="url(#cc-moon-halo)"/>
+  <circle cx="1320" cy="196" r="74" fill="#f9e2af" opacity="0.88" mask="url(#cc-moon-cut)"/>
+  <circle cx="1350" cy="170" r="62" fill="#f9e2af" opacity="0.88" mask="url(#cc-moon-cut)"/>
+
+  <!-- Stars and a shooting star -->
+  <g fill="#f5e0dc">
+    <circle cx="360" cy="180" r="3" opacity="0.6"/>
+    <circle cx="520" cy="300" r="2" opacity="0.45"/>
+    <circle cx="680" cy="140" r="2.6" opacity="0.55"/>
+    <circle cx="880" cy="260" r="2.2" opacity="0.5"/>
+    <circle cx="980" cy="120" r="3" opacity="0.6"/>
+    <circle cx="1120" cy="340" r="2" opacity="0.4"/>
+    <circle cx="1490" cy="330" r="2.6" opacity="0.5"/>
+    <circle cx="1540" cy="120" r="2" opacity="0.4"/>
+    <circle cx="760" cy="420" r="1.8" opacity="0.35"/>
+    <circle cx="1290" cy="460" r="2" opacity="0.35"/>
+    <circle cx="420" cy="430" r="1.8" opacity="0.3"/>
+  </g>
+  <g fill="#cba6f7">
+    <path d="M860,196 l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3 Z" opacity="0.55"/>
+    <path d="M1470,220 l2.4,7 7,2.4 -7,2.4 -2.4,7 -2.4,-7 -7,-2.4 7,-2.4 Z" opacity="0.45"/>
+    <path d="M560,150 l2.2,6 6,2.2 -6,2.2 -2.2,6 -2.2,-6 -6,-2.2 6,-2.2 Z" opacity="0.4"/>
+  </g>
+
+  <!-- High thin clouds -->
+  <use href="#cc-cloud" transform="translate(470 262) scale(0.58)" fill="url(#cc-cloud-b)" opacity="0.22"/>
+  <use href="#cc-cloud" transform="translate(1520 400) scale(0.5)" fill="url(#cc-cloud-a)" opacity="0.2"/>
+  <use href="#cc-cloud" transform="translate(900 190) scale(0.34)" fill="url(#cc-cloud-d)" opacity="0.16"/>
+
+  <!-- Cloud bank -->
+  <use href="#cc-cloud" transform="translate(250 950) scale(1.72)" fill="url(#cc-cloud-a)" opacity="0.56"/>
+  <use href="#cc-cloud" transform="translate(760 1010) scale(2.0)" fill="url(#cc-cloud-b)" opacity="0.6"/>
+  <use href="#cc-cloud" transform="translate(1200 980) scale(1.72)" fill="url(#cc-cloud-c)" opacity="0.5"/>
+  <use href="#cc-cloud" transform="translate(1540 990) scale(1.2)" fill="url(#cc-cloud-a)" opacity="0.42"/>
+  <use href="#cc-cloud" transform="translate(560 1060) scale(2.1)" fill="url(#cc-cloud-d)" opacity="0.5"/>
+
+  <!-- Cats resting on the clouds -->
+  <use href="#cc-cat-sleep" transform="translate(430 872) scale(1.02)"/>
+  <use href="#cc-cat-sit" transform="translate(1136 862) scale(1.06)"/>
+
+  <!-- Tiny cloud wisps in front -->
+  <use href="#cc-cloud" transform="translate(1020 1030) scale(1.3)" fill="url(#cc-cloud-a)" opacity="0.34"/>
+  <use href="#cc-cloud" transform="translate(700 1040) scale(1.15)" fill="url(#cc-cloud-b)" opacity="0.3"/>
+</svg>

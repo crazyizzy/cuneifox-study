@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "quiz-latex-reports",
+  "name": "Quiz LaTeX reports",
+  "description": "Compile saved quiz attempts into clean LaTeX PDF score reports from Quiz Studio.",
+  "kind": "feature",
+  "icon": "file-text",
+  "order": 30,
+  "wired": false,
+  "installed": false,
+  "link_only": true,
+  "toggleable": false,
+  "tools": [],
+  "href": "/quizzes"
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="gr-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fe8019" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#d65d0e" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#d65d0e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gr-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbd35a"/>
+      <stop offset="0.45" stop-color="#fabd2f"/>
+      <stop offset="0.78" stop-color="#fe8019"/>
+      <stop offset="1" stop-color="#fb4934"/>
+    </linearGradient>
+    <linearGradient id="gr-mesa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#504945"/>
+      <stop offset="1" stop-color="#32302f"/>
+    </linearGradient>
+    <linearGradient id="gr-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f2b27"/>
+      <stop offset="1" stop-color="#151412"/>
+    </linearGradient>
+    <mask id="gr-sun-mask">
+      <rect width="1600" height="1000" fill="#000000"/>
+      <circle cx="1150" cy="800" r="178" fill="#ffffff"/>
+      <rect x="920" y="810" width="460" height="10" fill="#000000"/>
+      <rect x="920" y="838" width="460" height="14" fill="#000000"/>
+      <rect x="920" y="872" width="460" height="16" fill="#000000"/>
+      <rect x="920" y="908" width="460" height="20" fill="#000000"/>
+      <rect x="920" y="948" width="460" height="28" fill="#000000"/>
+    </mask>
+    <g id="gr-cactus">
+      <rect x="-15" y="-226" width="30" height="240" rx="15" fill="#1d2021"/>
+      <path d="M-18,-150 H-54 V-200" fill="none" stroke="#1d2021" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18,-108 H50 V-164" fill="none" stroke="#1d2021" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-15,-206 C-4,-202 -4,-180 -8,-160 M15,-200 C6,-196 6,-172 9,-150" fill="none" stroke="#504945" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+      <path d="M-54,-200 V-168 M50,-164 V-134" fill="none" stroke="#504945" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+    </g>
+  </defs>
+
+  <!-- Sun glow and retro striped sun -->
+  <circle cx="1150" cy="800" r="420" fill="url(#gr-glow)"/>
+  <circle cx="1150" cy="800" r="178" fill="url(#gr-sun)" opacity="0.9" mask="url(#gr-sun-mask)"/>
+  <circle cx="1150" cy="800" r="196" fill="none" stroke="#fabd2f" stroke-width="2" opacity="0.16"/>
+
+  <!-- Warm stars -->
+  <g fill="#ebdbb2">
+    <circle cx="380" cy="180" r="2.6" opacity="0.5"/>
+    <circle cx="560" cy="290" r="2" opacity="0.4"/>
+    <circle cx="740" cy="140" r="2.4" opacity="0.45"/>
+    <circle cx="920" cy="330" r="2" opacity="0.35"/>
+    <circle cx="1240" cy="160" r="2.6" opacity="0.45"/>
+    <circle cx="1440" cy="300" r="2" opacity="0.4"/>
+    <circle cx="1530" cy="120" r="2.2" opacity="0.35"/>
+    <circle cx="680" cy="470" r="1.8" opacity="0.28"/>
+  </g>
+  <g fill="#fabd2f">
+    <path d="M1180,380 l2.4,6.6 6.6,2.4 -6.6,2.4 -2.4,6.6 -2.4,-6.6 -6.6,-2.4 6.6,-2.4 Z" opacity="0.4"/>
+    <path d="M470,360 l2,5.6 5.6,2 -5.6,2 -2,5.6 -2,-5.6 -5.6,-2 5.6,-2 Z" opacity="0.32"/>
+  </g>
+
+  <!-- Birds -->
+  <g fill="none" stroke="#ebdbb2" stroke-width="3" stroke-linecap="round" opacity="0.42">
+    <path d="M800,420 q14,-12 28,0 q14,-12 28,0"/>
+    <path d="M880,372 q11,-10 22,0 q11,-10 22,0"/>
+    <path d="M736,486 q10,-9 20,0 q10,-9 20,0"/>
+    <path d="M540,300 q13,-11 26,0 q13,-11 26,0"/>
+  </g>
+
+  <!-- Distant desert ridges and mesas -->
+  <path d="M480,900 C660,846 800,836 980,856 C1100,868 1180,850 1300,900 Z" fill="#32302f" opacity="0.55"/>
+  <path d="M170,904 L262,836 L300,788 L396,778 L462,804 L512,784 L618,794 L672,838 L738,904 Z" fill="url(#gr-mesa)"/>
+  <path d="M262,836 L300,788 L396,778 L462,804 L512,784 L618,794 L672,838" fill="none" stroke="#fe8019" stroke-width="2.5" opacity="0.22"/>
+  <path d="M1190,906 L1252,844 L1290,794 L1382,786 L1440,812 L1504,802 L1560,840 L1600,882 L1600,906 Z" fill="url(#gr-mesa)"/>
+  <path d="M1252,844 L1290,794 L1382,786 L1440,812 L1504,802 L1560,840" fill="none" stroke="#fe8019" stroke-width="2.5" opacity="0.22"/>
+  <!-- Mesa strata lines -->
+  <g stroke="#1d2021" stroke-width="2" opacity="0.35">
+    <path d="M292,824 H652"/>
+    <path d="M270,860 H700"/>
+    <path d="M1270,830 H1540"/>
+    <path d="M1240,866 H1580"/>
+  </g>
+
+  <!-- Desert floor -->
+  <path d="M0,930 C240,904 470,936 760,918 C1040,902 1310,940 1600,912 L1600,1000 L0,1000 Z" fill="url(#gr-floor)"/>
+  <path d="M0,968 C300,946 640,982 1000,960 C1300,942 1500,974 1600,958 L1600,1000 L0,1000 Z" fill="#121110" opacity="0.85"/>
+  <path d="M0,930 C240,904 470,936 760,918 C1040,902 1310,940 1600,912" fill="none" stroke="#fe8019" stroke-width="2.5" opacity="0.16"/>
+
+  <!-- Cacti -->
+  <use href="#gr-cactus" transform="translate(410 956) scale(1.06)"/>
+  <use href="#gr-cactus" transform="translate(1476 962) scale(0.92)"/>
+  <use href="#gr-cactus" transform="translate(880 976) scale(0.52)"/>
+  <use href="#gr-cactus" transform="translate(610 990) scale(0.36)" opacity="0.8"/>
+  <!-- Dry scrub -->
+  <g fill="#504945" opacity="0.5">
+    <path d="M220,1000 C224,978 238,964 250,954 C244,972 246,986 250,1000 Z"/>
+    <path d="M252,1000 C254,980 266,966 280,956 C272,974 272,986 276,1000 Z"/>
+    <path d="M1560,1000 C1558,976 1546,960 1532,950 C1540,970 1538,984 1534,1000 Z"/>
+    <path d="M720,1000 C724,980 738,968 750,958 C744,976 746,988 750,1000 Z"/>
+  </g>
+</svg>

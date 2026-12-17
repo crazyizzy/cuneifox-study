@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "theme-art",
+  "name": "Theme art",
+  "description": "Original visual art layers for the appearance themes, configured in Appearance.",
+  "kind": "feature",
+  "icon": "palette",
+  "order": 40,
+  "wired": false,
+  "installed": false,
+  "link_only": true,
+  "toggleable": false,
+  "tools": [],
+  "href": "/settings/appearance"
+}

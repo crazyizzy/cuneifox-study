@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="dr-moon-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e9dcff" stop-opacity="0.4"/>
+      <stop offset="0.5" stop-color="#bd93f9" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#bd93f9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dr-moon" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#fbf7ff"/>
+      <stop offset="1" stop-color="#cbb7f0"/>
+    </radialGradient>
+    <linearGradient id="dr-castle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232336"/>
+      <stop offset="1" stop-color="#131320"/>
+    </linearGradient>
+    <linearGradient id="dr-hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1b2b"/>
+      <stop offset="1" stop-color="#0c0c14"/>
+    </linearGradient>
+    <radialGradient id="dr-window-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb86c" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffb86c" stop-opacity="0"/>
+    </radialGradient>
+    <g id="dr-bat">
+      <path d="M0,-3 C-6,-11 -15,-13 -23,-9 L-41,-20 C-32,-7 -32,5 -36,16 C-23,9 -11,11 -2,18 L0,12 L2,18 C11,11 23,9 36,16 C32,5 32,-7 41,-20 L23,-9 C15,-13 6,-11 0,-3 Z" fill="#101018"/>
+      <path d="M-5,-9 L-8,-19 L0,-12 L8,-19 L5,-9 Z" fill="#101018"/>
+    </g>
+  </defs>
+
+  <!-- Moon and stars -->
+  <circle cx="1200" cy="200" r="250" fill="url(#dr-moon-halo)"/>
+  <circle cx="1200" cy="200" r="98" fill="url(#dr-moon)" opacity="0.9"/>
+  <g fill="#bd93f9" opacity="0.18">
+    <circle cx="1164" cy="174" r="20"/>
+    <circle cx="1236" cy="228" r="13"/>
+    <circle cx="1220" cy="152" r="8"/>
+    <circle cx="1168" cy="244" r="9"/>
+  </g>
+  <g fill="#f1e9ff">
+    <circle cx="360" cy="210" r="2.6" opacity="0.6"/>
+    <circle cx="520" cy="140" r="2" opacity="0.5"/>
+    <circle cx="700" cy="280" r="2.4" opacity="0.55"/>
+    <circle cx="860" cy="120" r="2" opacity="0.45"/>
+    <circle cx="960" cy="380" r="2" opacity="0.4"/>
+    <circle cx="1440" cy="140" r="2.6" opacity="0.55"/>
+    <circle cx="1540" cy="300" r="2" opacity="0.5"/>
+    <circle cx="1520" cy="470" r="2.2" opacity="0.45"/>
+    <circle cx="620" cy="420" r="1.8" opacity="0.35"/>
+    <circle cx="420" cy="510" r="1.8" opacity="0.3"/>
+  </g>
+  <g fill="#bd93f9">
+    <path d="M800,170 l2.6,7 7,2.6 -7,2.6 -2.6,7 -2.6,-7 -7,-2.6 7,-2.6 Z" opacity="0.45"/>
+    <path d="M1460,260 l2.2,6 6,2.2 -6,2.2 -2.2,6 -2.2,-6 -6,-2.2 6,-2.2 Z" opacity="0.4"/>
+    <path d="M520,330 l2,5.4 5.4,2 -5.4,2 -2,5.4 -2,-5.4 -5.4,-2 5.4,-2 Z" opacity="0.35"/>
+  </g>
+
+  <!-- Bats -->
+  <use href="#dr-bat" transform="translate(980 330) scale(1.1) rotate(-8)"/>
+  <use href="#dr-bat" transform="translate(1090 450) scale(0.72) rotate(10)"/>
+  <use href="#dr-bat" transform="translate(1400 350) scale(1.2) rotate(6)"/>
+  <use href="#dr-bat" transform="translate(1510 500) scale(0.62) rotate(-12)"/>
+  <use href="#dr-bat" transform="translate(880 540) scale(0.5) rotate(4)" opacity="0.7"/>
+  <use href="#dr-bat" transform="translate(1260 300) scale(0.42) rotate(14)" opacity="0.75"/>
+
+  <!-- Castle hill -->
+  <path d="M740,1000 C840,912 946,884 1088,876 C1240,868 1400,894 1600,864 L1600,1000 Z" fill="url(#dr-hill)"/>
+  <path d="M0,1000 C160,946 300,946 470,976 C540,988 600,996 660,1000 Z" fill="#0c0c14" opacity="0.7"/>
+
+  <!-- Castle silhouette -->
+  <g fill="url(#dr-castle)">
+    <!-- Outer left tower -->
+    <rect x="984" y="650" width="48" height="256"/>
+    <path d="M970,650 L1008,556 L1046,650 Z"/>
+    <!-- Left tower -->
+    <rect x="1032" y="560" width="66" height="346"/>
+    <path d="M1018,560 L1065,464 L1112,560 Z"/>
+    <!-- Central keep -->
+    <rect x="1112" y="586" width="206" height="320"/>
+    <rect x="1128" y="562" width="26" height="28"/>
+    <rect x="1170" y="562" width="26" height="28"/>
+    <rect x="1212" y="562" width="26" height="28"/>
+    <rect x="1254" y="562" width="26" height="28"/>
+    <rect x="1296" y="562" width="26" height="28"/>
+    <rect x="1178" y="480" width="72" height="106"/>
+    <path d="M1160,480 L1214,386 L1268,480 Z"/>
+    <!-- Right tower -->
+    <rect x="1314" y="498" width="68" height="408"/>
+    <path d="M1298,498 L1348,406 L1398,498 Z"/>
+    <!-- Far right tower -->
+    <rect x="1384" y="628" width="50" height="278"/>
+    <path d="M1370,628 L1409,548 L1448,628 Z"/>
+    <!-- Right wall -->
+    <rect x="1378" y="792" width="150" height="114"/>
+    <rect x="1440" y="770" width="24" height="24"/>
+    <rect x="1486" y="770" width="24" height="24"/>
+  </g>
+  <!-- Stone highlights and edge light -->
+  <g fill="none" stroke="#bd93f9" stroke-width="1.5" opacity="0.16">
+    <path d="M1112,900 V590 H1318"/>
+    <path d="M1032,900 V564 H1098"/>
+    <path d="M1314,900 V502 H1382"/>
+    <path d="M984,900 V654 H1032"/>
+    <path d="M1178,586 V482 H1250"/>
+  </g>
+  <!-- Spire flags -->
+  <g stroke="#f1e9ff" stroke-width="2" opacity="0.5">
+    <path d="M1214,386 V352"/>
+    <path d="M1348,406 V378"/>
+    <path d="M1008,556 V528"/>
+  </g>
+  <path d="M1214,356 L1242,364 L1214,374 Z" fill="#ff79c6" opacity="0.6"/>
+  <path d="M1348,382 L1370,389 L1348,397 Z" fill="#50fa7b" opacity="0.45"/>
+
+  <!-- Lit windows -->
+  <g>
+    <circle cx="1150" cy="640" r="34" fill="url(#dr-window-glow)" opacity="0.7"/>
+    <circle cx="1236" cy="646" r="34" fill="url(#dr-window-glow)" opacity="0.6"/>
+    <circle cx="1065" cy="640" r="30" fill="url(#dr-window-glow)" opacity="0.65"/>
+    <circle cx="1348" cy="580" r="32" fill="url(#dr-window-glow)" opacity="0.65"/>
+    <circle cx="1412" cy="700" r="28" fill="url(#dr-window-glow)" opacity="0.55"/>
+    <g fill="#ffb86c">
+      <path d="M1142,632 C1142,620 1158,620 1158,632 V656 H1142 Z" opacity="0.85"/>
+      <path d="M1228,638 C1228,626 1244,626 1244,638 V662 H1228 Z" opacity="0.8"/>
+      <path d="M1160,706 C1160,694 1176,694 1176,706 V730 H1160 Z" opacity="0.7"/>
+      <path d="M1244,712 C1244,700 1260,700 1260,712 V736 H1244 Z" opacity="0.68"/>
+    </g>
+    <g fill="#ff79c6">
+      <path d="M1057,632 C1057,620 1073,620 1073,632 V656 H1057 Z" opacity="0.72"/>
+      <path d="M1340,572 C1340,560 1356,560 1356,572 V596 H1340 Z" opacity="0.72"/>
+      <path d="M1404,692 C1404,680 1420,680 1420,692 V716 H1404 Z" opacity="0.62"/>
+    </g>
+    <g fill="#50fa7b" opacity="0.55">
+      <path d="M1300,646 C1300,636 1312,636 1312,646 V664 H1300 Z"/>
+      <path d="M1122,772 C1122,762 1134,762 1134,772 V790 H1122 Z"/>
+      <path d="M1326,772 C1326,762 1338,762 1338,772 V790 H1326 Z"/>
+    </g>
+  </g>
+
+  <!-- Gate with warm glow -->
+  <path d="M1186,900 V840 C1186,814 1244,814 1244,840 V900 Z" fill="#0b0b12"/>
+  <path d="M1198,900 V846 C1198,830 1232,830 1232,846 V900 Z" fill="#ffb86c" opacity="0.18"/>
+
+  <!-- Mist over the hill -->
+  <g fill="#bd93f9" opacity="0.06">
+    <ellipse cx="1180" cy="906" rx="330" ry="42"/>
+    <ellipse cx="820" cy="968" rx="240" ry="30"/>
+    <ellipse cx="1440" cy="940" rx="260" ry="34"/>
+  </g>
+
+  <!-- Bare branches framing the corners -->
+  <g fill="none" stroke="#0c0c14" stroke-width="7" stroke-linecap="round" opacity="0.85">
+    <path d="M842,1000 C856,930 886,888 902,834"/>
+    <path d="M886,900 C860,878 838,872 812,858"/>
+    <path d="M896,862 C924,844 950,842 976,824"/>
+    <path d="M856,950 C880,942 902,924 918,900"/>
+    <path d="M1556,1000 C1548,940 1540,900 1520,864"/>
+    <path d="M1540,912 C1562,888 1578,880 1592,860"/>
+    <path d="M1528,884 C1504,868 1488,860 1472,840"/>
+  </g>
+</svg>

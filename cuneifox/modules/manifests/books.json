@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "books",
+  "distribution": "cuneifox-books",
+  "requires": [
+    "knowledge",
+    "parsing",
+    "questions",
+    "visualize",
+    "mastery"
+  ],
+  "optional": [
+    "notebook",
+    "renderer-manim"
+  ],
+  "paths": [
+    "cuneifox/book",
+    "cuneifox_cli/book.py",
+    "cuneifox/api/routers/book.py",
+    "cuneifox/multi_user/book_access.py"
+  ],
+  "capabilities": {},
+  "loops": {},
+  "tools": {
+    "propose_book_edit": {
+      "class_path": "cuneifox.book.authoring_tool:ProposeBookEditTool",
+      "order": 390
+    }
+  },
+  "routes": [
+    {
+      "reference": "cuneifox.api.routers.book:router",
+      "options": {
+        "prefix": "/api",
+        "tags": [
+          "books"
+        ]
+      },
+      "auth": "learning",
+      "order": 646
+    },
+    {
+      "reference": "cuneifox.api.routers.book:ws_router",
+      "options": {
+        "prefix": "/ws",
+        "tags": [
+          "books"
+        ]
+      },
+      "auth": "public",
+      "order": 649
+    }
+  ],
+  "commands": [
+    {
+      "name": "book",
+      "register": "cuneifox_cli.book:register",
+      "help": "Manage book."
+    }
+  ],
+  "navigation": [
+    "/books",
+    "/learning/books"
+  ],
+  "services": [],
+  "requirements": [],
+  "executables": [],
+  "http_paths": [
+    "/api/multi-user/admin/books"
+  ]
+}

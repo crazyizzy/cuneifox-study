@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="ef-moon-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e6dcc0" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#a7c080" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#a7c080" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ef-ray" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0e6c8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#f0e6c8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ef-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0bf" stop-opacity="0"/>
+      <stop offset="1" stop-color="#cfe0bf" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="ef-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#29343a"/>
+      <stop offset="1" stop-color="#171d20"/>
+    </linearGradient>
+    <radialGradient id="ef-fly" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2e6a8" stop-opacity="0.85"/>
+      <stop offset="0.35" stop-color="#cfd98a" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#cfd98a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ef-pine">
+      <path d="M0,-206 L38,-134 L20,-134 L52,-78 L28,-78 L66,-22 L-66,-22 L-28,-78 L-52,-78 L-20,-134 L-38,-134 Z"/>
+      <rect x="-5" y="-24" width="10" height="24"/>
+    </g>
+    <g id="ef-fern">
+      <path d="M0,0 C26,-52 72,-86 132,-100 C100,-66 62,-32 34,4 Z"/>
+      <path d="M0,0 C-16,-56 -50,-96 -98,-118 C-62,-78 -34,-40 -16,6 Z"/>
+      <path d="M6,-2 C30,-26 66,-38 104,-38 C74,-22 46,-8 22,4 Z"/>
+    </g>
+    <g id="ef-stag">
+      <ellipse cx="0" cy="-92" rx="62" ry="30"/>
+      <path d="M38,-110 C48,-132 56,-150 66,-162 L86,-152 C74,-134 66,-112 58,-88 Z"/>
+      <ellipse cx="86" cy="-164" rx="25" ry="15" transform="rotate(16 86 -164)"/>
+      <path d="M74,-174 L66,-194 L84,-184 Z"/>
+      <path d="M-30,-70 L-38,0 M-12,-68 L-5,0 M34,-68 L32,0 M50,-70 L58,0" fill="none" stroke="#1b2226" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-58,-96 C-74,-92 -84,-80 -86,-66 C-76,-74 -66,-80 -56,-82 Z"/>
+      <g fill="none" stroke="#1b2226" stroke-width="4" stroke-linecap="round">
+        <path d="M82,-178 C76,-204 64,-220 48,-230"/>
+        <path d="M72,-200 C62,-216 50,-224 36,-224"/>
+        <path d="M90,-178 C96,-208 110,-226 128,-234"/>
+        <path d="M100,-202 C110,-218 122,-228 136,-228"/>
+        <path d="M80,-212 C84,-232 92,-244 104,-254"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Moon and light shafts -->
+  <circle cx="1226" cy="176" r="220" fill="url(#ef-moon-halo)"/>
+  <circle cx="1226" cy="176" r="74" fill="#e3d9bd" opacity="0.55"/>
+  <g fill="url(#ef-ray)">
+    <path d="M1226,120 L1600,470 L1600,760 L900,1000 L620,1000 Z" opacity="0.5"/>
+    <path d="M1226,150 L1600,360 L1600,560 L1080,1000 L900,1000 Z" opacity="0.4"/>
+  </g>
+
+  <!-- Fireflies in the distance -->
+  <g>
+    <circle cx="430" cy="600" r="18" fill="url(#ef-fly)"/>
+    <circle cx="430" cy="600" r="3" fill="#f2e6a8" opacity="0.8"/>
+    <circle cx="548" cy="710" r="14" fill="url(#ef-fly)"/>
+    <circle cx="548" cy="710" r="2.4" fill="#f2e6a8" opacity="0.7"/>
+    <circle cx="676" cy="556" r="16" fill="url(#ef-fly)"/>
+    <circle cx="676" cy="556" r="2.6" fill="#f2e6a8" opacity="0.7"/>
+    <circle cx="812" cy="690" r="20" fill="url(#ef-fly)"/>
+    <circle cx="812" cy="690" r="3.2" fill="#f2e6a8" opacity="0.75"/>
+    <circle cx="1196" cy="596" r="16" fill="url(#ef-fly)"/>
+    <circle cx="1196" cy="596" r="2.6" fill="#f2e6a8" opacity="0.7"/>
+    <circle cx="1352" cy="720" r="18" fill="url(#ef-fly)"/>
+    <circle cx="1352" cy="720" r="3" fill="#f2e6a8" opacity="0.75"/>
+    <circle cx="1470" cy="592" r="14" fill="url(#ef-fly)"/>
+    <circle cx="1470" cy="592" r="2.2" fill="#f2e6a8" opacity="0.65"/>
+    <circle cx="938" cy="790" r="14" fill="url(#ef-fly)"/>
+    <circle cx="938" cy="790" r="2.4" fill="#f2e6a8" opacity="0.6"/>
+    <circle cx="330" cy="800" r="16" fill="url(#ef-fly)"/>
+    <circle cx="330" cy="800" r="2.6" fill="#f2e6a8" opacity="0.65"/>
+  </g>
+
+  <!-- Far misty hills -->
+  <path d="M0,800 C180,742 360,760 540,792 C740,826 920,740 1140,758 C1340,774 1480,740 1600,752 L1600,1000 L0,1000 Z" fill="#3d484d" opacity="0.85"/>
+  <path d="M0,836 C220,792 460,826 700,842 C960,860 1180,808 1400,828 C1480,836 1540,828 1600,820 L1600,1000 L0,1000 Z" fill="#343f44" opacity="0.9"/>
+  <!-- Mist band -->
+  <path d="M0,824 C260,800 500,842 800,826 C1080,812 1340,846 1600,818 L1600,880 C1340,900 1080,876 800,886 C500,896 260,868 0,884 Z" fill="url(#ef-mist)"/>
+
+  <!-- Back pines -->
+  <g fill="#3a464b" opacity="0.8">
+    <use href="#ef-pine" transform="translate(300 870) scale(0.74)"/>
+    <use href="#ef-pine" transform="translate(400 884) scale(0.6)"/>
+    <use href="#ef-pine" transform="translate(510 878) scale(0.66)"/>
+    <use href="#ef-pine" transform="translate(640 892) scale(0.52)"/>
+    <use href="#ef-pine" transform="translate(760 884) scale(0.6)"/>
+    <use href="#ef-pine" transform="translate(1180 890) scale(0.54)"/>
+    <use href="#ef-pine" transform="translate(1300 880) scale(0.7)"/>
+    <use href="#ef-pine" transform="translate(1400 890) scale(0.58)"/>
+    <use href="#ef-pine" transform="translate(1510 876) scale(0.72)"/>
+  </g>
+
+  <!-- Stag on a mossy rise -->
+  <path d="M860,900 C920,844 1000,822 1090,826 C1160,830 1220,850 1280,900 Z" fill="#2c373c"/>
+  <path d="M900,880 C960,844 1020,830 1090,832" fill="none" stroke="#a7c080" stroke-width="2" opacity="0.18"/>
+  <use href="#ef-stag" transform="translate(1036 848) scale(0.94)"/>
+
+  <!-- Mid pines -->
+  <g fill="#283338">
+    <use href="#ef-pine" transform="translate(356 944) scale(1.02)"/>
+    <use href="#ef-pine" transform="translate(470 952) scale(0.82)"/>
+    <use href="#ef-pine" transform="translate(580 948) scale(0.94)"/>
+    <use href="#ef-pine" transform="translate(700 956) scale(0.7)"/>
+    <use href="#ef-pine" transform="translate(826 958) scale(0.62)"/>
+    <use href="#ef-pine" transform="translate(1250 952) scale(0.86)"/>
+    <use href="#ef-pine" transform="translate(1372 946) scale(1.04)"/>
+    <use href="#ef-pine" transform="translate(1490 954) scale(0.84)"/>
+  </g>
+
+  <!-- Forest floor -->
+  <path d="M0,948 C240,924 470,954 760,940 C1040,926 1310,960 1600,934 L1600,1000 L0,1000 Z" fill="url(#ef-ground)"/>
+  <g fill="#1b2225">
+    <use href="#ef-fern" transform="translate(260 1000) scale(1.15)"/>
+    <use href="#ef-fern" transform="translate(430 1010) scale(0.8) rotate(12)"/>
+    <use href="#ef-fern" transform="translate(900 1010) scale(0.9)"/>
+    <use href="#ef-fern" transform="translate(1180 1006) scale(0.74) rotate(-10)"/>
+    <use href="#ef-fern" transform="translate(1450 1004) scale(1.18) rotate(-8)"/>
+  </g>
+  <!-- Foreground grass blades -->
+  <g fill="none" stroke="#1b2225" stroke-width="4" stroke-linecap="round">
+    <path d="M640,1000 C646,966 660,946 678,930"/>
+    <path d="M672,1000 C674,974 682,956 694,940"/>
+    <path d="M1320,1000 C1316,968 1304,948 1286,932"/>
+    <path d="M1352,1000 C1350,976 1342,958 1330,942"/>
+  </g>
+</svg>

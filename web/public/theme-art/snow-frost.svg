@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sf-back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfeaf7" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#c8dcf2" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="sf-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef5fd"/>
+      <stop offset="1" stop-color="#d7e6f6"/>
+    </linearGradient>
+    <linearGradient id="sf-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9f2fc"/>
+    </linearGradient>
+    <linearGradient id="sf-pine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8c4e6"/>
+      <stop offset="1" stop-color="#7398c6"/>
+    </linearGradient>
+    <linearGradient id="sf-pine-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93b3da"/>
+      <stop offset="1" stop-color="#86a8d2"/>
+    </linearGradient>
+    <radialGradient id="sf-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="sf-pine">
+      <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#8ea9cc" opacity="0.5"/>
+      <path d="M0,-232 L46,-140 L26,-140 L62,-78 L36,-78 L74,-20 L-74,-20 L-36,-78 L-62,-78 L-26,-140 L-46,-140 Z" fill="url(#sf-pine)"/>
+      <path d="M0,-232 L30,-170 L10,-170 L34,-116 L8,-116 L38,-66 L-2,-66 L0,-232 Z" fill="#ffffff" opacity="0.55"/>
+    </g>
+    <g id="sf-flake">
+      <g stroke="#8db2dc" stroke-width="3.2" stroke-linecap="round" fill="none">
+        <path d="M0,0 V-92 M0,-40 L-23,-58 M0,-40 L23,-58 M0,-66 L-14,-80 M0,-66 L14,-80"/>
+        <path d="M0,0 V-92 M0,-40 L-23,-58 M0,-40 L23,-58 M0,-66 L-14,-80 M0,-66 L14,-80" transform="rotate(60)"/>
+        <path d="M0,0 V-92 M0,-40 L-23,-58 M0,-40 L23,-58 M0,-66 L-14,-80 M0,-66 L14,-80" transform="rotate(120)"/>
+        <path d="M0,0 V-92 M0,-40 L-23,-58 M0,-40 L23,-58 M0,-66 L-14,-80 M0,-66 L14,-80" transform="rotate(180)"/>
+        <path d="M0,0 V-92 M0,-40 L-23,-58 M0,-40 L23,-58 M0,-66 L-14,-80 M0,-66 L14,-80" transform="rotate(240)"/>
+        <path d="M0,0 V-92 M0,-40 L-23,-58 M0,-40 L23,-58 M0,-66 L-14,-80 M0,-66 L14,-80" transform="rotate(300)"/>
+      </g>
+      <circle r="7" fill="#ffffff" stroke="#8db2dc" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <!-- Soft winter light -->
+  <circle cx="1230" cy="230" r="380" fill="url(#sf-glow)" opacity="0.55"/>
+  <circle cx="380" cy="900" r="320" fill="url(#sf-glow)" opacity="0.35"/>
+
+  <!-- Fine ice crystals -->
+  <use href="#sf-flake" transform="translate(1300 238) scale(1.15)" opacity="0.32"/>
+  <use href="#sf-flake" transform="translate(500 160) scale(0.62) rotate(18)" opacity="0.22"/>
+  <use href="#sf-flake" transform="translate(1560 520) scale(0.5) rotate(30)" opacity="0.18"/>
+
+  <!-- Distant snow ridges -->
+  <path d="M0,842 C180,806 320,850 500,828 C700,804 860,846 1080,820 C1300,794 1460,836 1600,812 L1600,1000 L0,1000 Z" fill="url(#sf-back)"/>
+
+  <!-- Frosted pines -->
+  <use href="#sf-pine" transform="translate(310 856) scale(0.92)" opacity="0.6"/>
+  <use href="#sf-pine" transform="translate(420 872) scale(0.7)" opacity="0.5"/>
+  <use href="#sf-pine" transform="translate(560 880) scale(0.48)" opacity="0.4"/>
+  <use href="#sf-pine" transform="translate(1370 862) scale(0.88)" opacity="0.58"/>
+  <use href="#sf-pine" transform="translate(1490 878) scale(0.68)" opacity="0.5"/>
+  <use href="#sf-pine" transform="translate(1050 890) scale(0.36)" opacity="0.32"/>
+
+  <!-- Snow drifts -->
+  <path d="M0,900 C240,864 420,916 660,888 C900,860 1110,908 1340,882 C1470,868 1550,884 1600,876 L1600,1000 L0,1000 Z" fill="url(#sf-mid)" opacity="0.9"/>
+  <path d="M0,946 C280,918 590,958 940,930 C1230,906 1440,940 1600,922 L1600,1000 L0,1000 Z" fill="url(#sf-front)" opacity="0.9"/>
+  <path d="M0,978 C320,956 650,988 1010,966 C1300,948 1480,976 1600,962 L1600,1000 L0,1000 Z" fill="#ffffff" opacity="0.7"/>
+
+  <!-- Drifting snow -->
+  <g fill="#ffffff">
+    <circle cx="360" cy="270" r="5" opacity="0.85"/>
+    <circle cx="470" cy="430" r="3.5" opacity="0.7"/>
+    <circle cx="640" cy="180" r="4" opacity="0.65"/>
+    <circle cx="760" cy="360" r="3" opacity="0.55"/>
+    <circle cx="930" cy="250" r="4.5" opacity="0.7"/>
+    <circle cx="1080" cy="410" r="3" opacity="0.5"/>
+    <circle cx="1170" cy="300" r="5" opacity="0.75"/>
+    <circle cx="1390" cy="450" r="3.5" opacity="0.6"/>
+    <circle cx="1490" cy="240" r="4" opacity="0.6"/>
+    <circle cx="900" cy="620" r="3" opacity="0.45"/>
+    <circle cx="1230" cy="600" r="3.5" opacity="0.45"/>
+    <circle cx="520" cy="650" r="3" opacity="0.4"/>
+    <circle cx="700" cy="760" r="4" opacity="0.45"/>
+    <circle cx="1420" cy="700" r="4" opacity="0.45"/>
+  </g>
+  <g fill="#b7d0ec">
+    <circle cx="300" cy="600" r="3" opacity="0.5"/>
+    <circle cx="860" cy="120" r="2.5" opacity="0.5"/>
+    <circle cx="1310" cy="700" r="3" opacity="0.45"/>
+    <circle cx="1510" cy="800" r="2.5" opacity="0.4"/>
+    <circle cx="590" cy="540" r="2.5" opacity="0.4"/>
+  </g>
+</svg>

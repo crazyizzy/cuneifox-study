@@ -1,0 +1,311 @@
+/*
+ * Cuneifox's pet fox: a small dock at the right edge, roughly half-way down.
+ *
+ * Placement is deliberate: the composer and the composer tray own the bottom
+ * centre, toasts and the promo card own the bottom-right, and the page bar
+ * owns the top. Sitting at mid-height, tucked 16px in from the edge, leaves
+ * all of them clickable. z-index stays below the overlays that should win
+ * (file/viewer panel 30, promo 40, sidebar drawer/scrim 40-50, menus 100,
+ * toasts 200) so those can always cover the dock instead of the reverse.
+ *
+ * Everything visual comes from theme tokens (--card, --border, --foreground,
+ * --primary, --muted-foreground) so the dock stays readable in every palette,
+ * including ayu-mirage and the translucent anime skins. The fox itself keeps
+ * its brand colours, which are warm enough for both light and dark cards.
+ */
+
+.dock {
+  position: fixed;
+  top: 46%;
+  right: 16px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  color: var(--foreground);
+  font-family: inherit;
+  pointer-events: none;
+}
+
+.button {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 70px;
+  padding: 10px 6px 7px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow:
+    0 14px 30px -16px rgb(0 0 0 / 0.45),
+    0 2px 8px rgb(0 0 0 / 0.1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.button:hover {
+  transform: translateX(-4px);
+  border-color: var(--primary);
+  box-shadow:
+    0 18px 34px -16px rgb(0 0 0 / 0.5),
+    0 2px 10px rgb(0 0 0 / 0.12);
+}
+
+.button:active {
+  transform: translateX(-2px) scale(0.98);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.art {
+  display: block;
+  width: 54px;
+  height: 54px;
+  line-height: 0;
+  animation: pet-fox-bob 4.2s ease-in-out infinite;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dock[data-asleep="true"] .art {
+  animation: none;
+}
+
+.name {
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Speech chip over the fox; the text is decorative, the accessible name and
+   live status carry the real state. */
+.bubble {
+  position: absolute;
+  top: -19px;
+  left: 8px;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px 10px 10px 2px;
+  background: var(--popover);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.28);
+  pointer-events: none;
+  animation: pet-fox-bubble 3.8s ease-in-out infinite;
+}
+
+.dock[data-asleep="true"] .bubble {
+  color: var(--muted-foreground);
+}
+
+/* Hover/focus hint. Hidden where hover doesn't exist so a tap never sticks a
+   tooltip over the page. */
+.tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  width: max-content;
+  max-width: 210px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 11px;
+  line-height: 1.4;
+  box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(4px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    visibility 140ms ease;
+}
+
+.dock:hover .tip,
+.dock:focus-within .tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* SVG groups: the tail sways and the eyes blink while awake. The asleep art
+   has neither, so its only motion is the Zzz drift. */
+.tail {
+  transform-box: view-box;
+  transform-origin: 86px 100px;
+  animation: pet-fox-tail 2.8s ease-in-out infinite;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-fox-blink 5.6s ease-in-out infinite;
+}
+
+.zzz {
+  color: var(--primary);
+}
+
+.zzz > * {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-fox-zzz 3.4s ease-in-out infinite;
+}
+
+.zzz > *:nth-child(2) {
+  animation-delay: 0.55s;
+}
+
+.zzz > *:nth-child(3) {
+  animation-delay: 1.1s;
+}
+
+@keyframes pet-fox-tail {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes pet-fox-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pet-fox-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes pet-fox-zzz {
+  0%,
+  100% {
+    transform: translateY(1px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes pet-fox-bubble {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .dock {
+    top: 42%;
+    right: 8px;
+  }
+
+  .button {
+    width: 58px;
+    padding: 8px 4px 6px;
+    border-radius: 16px;
+  }
+
+  .art {
+    width: 44px;
+    height: 44px;
+  }
+
+  .name {
+    font-size: 8px;
+  }
+
+  .bubble {
+    top: -17px;
+    left: 2px;
+    font-size: 9px;
+  }
+
+  .tip {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .tip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .tail,
+  .eyes,
+  .bubble,
+  .zzz > * {
+    animation: none !important;
+  }
+
+  .button,
+  .tip {
+    transition: none !important;
+  }
+
+  .button:hover,
+  .button:active,
+  .button:focus-visible {
+    transform: none;
+  }
+}

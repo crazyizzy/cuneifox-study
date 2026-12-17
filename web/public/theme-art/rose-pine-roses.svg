@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="rp-moon-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c4a7e7" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#c4a7e7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rp-petal-outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f29ab2"/>
+      <stop offset="1" stop-color="#c76a8e"/>
+    </linearGradient>
+    <linearGradient id="rp-petal-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6a9be"/>
+      <stop offset="1" stop-color="#b56283"/>
+    </linearGradient>
+    <linearGradient id="rp-petal-core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9bccb"/>
+      <stop offset="1" stop-color="#8f4a68"/>
+    </linearGradient>
+    <linearGradient id="rp-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3e8fb0"/>
+      <stop offset="1" stop-color="#2c5f78"/>
+    </linearGradient>
+    <linearGradient id="rp-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eb6f92" stop-opacity="0"/>
+      <stop offset="1" stop-color="#eb6f92" stop-opacity="0.22"/>
+    </linearGradient>
+    <path id="rp-petal" d="M0,0 C-30,-16 -32,-54 0,-64 C32,-54 30,-16 0,0 Z"/>
+    <path id="rp-leaf-shape" d="M0,0 C18,-26 52,-30 74,-8 C50,14 18,16 0,0 Z"/>
+    <g id="rp-bloom">
+      <g fill="url(#rp-petal-outer)">
+        <use href="#rp-petal"/>
+        <use href="#rp-petal" transform="rotate(72)"/>
+        <use href="#rp-petal" transform="rotate(144)"/>
+        <use href="#rp-petal" transform="rotate(216)"/>
+        <use href="#rp-petal" transform="rotate(288)"/>
+      </g>
+      <g fill="url(#rp-petal-inner)" transform="rotate(36) scale(0.68)">
+        <use href="#rp-petal"/>
+        <use href="#rp-petal" transform="rotate(72)"/>
+        <use href="#rp-petal" transform="rotate(144)"/>
+        <use href="#rp-petal" transform="rotate(216)"/>
+        <use href="#rp-petal" transform="rotate(288)"/>
+      </g>
+      <g fill="url(#rp-petal-core)" transform="rotate(18) scale(0.38)">
+        <use href="#rp-petal"/>
+        <use href="#rp-petal" transform="rotate(72)"/>
+        <use href="#rp-petal" transform="rotate(144)"/>
+        <use href="#rp-petal" transform="rotate(216)"/>
+        <use href="#rp-petal" transform="rotate(288)"/>
+      </g>
+      <circle r="5" fill="#f6c177" opacity="0.8"/>
+      <g fill="none" stroke="#7a3f5a" stroke-width="2" opacity="0.24">
+        <path d="M0,-32 C11,-25 11,-12 0,-7"/>
+        <path d="M0,-32 C-11,-25 -11,-12 0,-7"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Moon and stars -->
+  <circle cx="1250" cy="186" r="220" fill="url(#rp-moon-halo)"/>
+  <circle cx="1250" cy="186" r="76" fill="#e9ddf8" opacity="0.72"/>
+  <g fill="#f6c177" opacity="0.22">
+    <circle cx="1226" cy="164" r="16"/>
+    <circle cx="1274" cy="206" r="11"/>
+    <circle cx="1262" cy="150" r="7"/>
+  </g>
+  <g fill="#e0def4">
+    <circle cx="360" cy="170" r="2.4" opacity="0.55"/>
+    <circle cx="540" cy="280" r="2" opacity="0.45"/>
+    <circle cx="720" cy="120" r="2.6" opacity="0.5"/>
+    <circle cx="920" cy="250" r="2" opacity="0.42"/>
+    <circle cx="1080" cy="110" r="2.4" opacity="0.5"/>
+    <circle cx="1440" cy="320" r="2.2" opacity="0.45"/>
+    <circle cx="1520" cy="140" r="2" opacity="0.4"/>
+    <circle cx="820" cy="400" r="1.8" opacity="0.32"/>
+  </g>
+  <g fill="#c4a7e7">
+    <path d="M900,180 l2.6,7 7,2.6 -7,2.6 -2.6,7 -2.6,-7 -7,-2.6 7,-2.6 Z" opacity="0.45"/>
+    <path d="M1400,460 l2.2,6 6,2.2 -6,2.2 -2.2,6 -2.2,-6 -6,-2.2 6,-2.2 Z" opacity="0.38"/>
+  </g>
+
+  <!-- Left rose vine -->
+  <g>
+    <path d="M250,1010 C300,912 372,838 468,752 C510,714 548,690 590,676" fill="none" stroke="#3e6f84" stroke-width="7" stroke-linecap="round"/>
+    <path d="M356,868 C330,824 316,790 300,742" fill="none" stroke="#3e6f84" stroke-width="4.5" stroke-linecap="round"/>
+    <g fill="url(#rp-leaf)">
+      <use href="#rp-leaf-shape" transform="translate(316 900) rotate(-150) scale(0.95)"/>
+      <use href="#rp-leaf-shape" transform="translate(392 820) rotate(-118) scale(0.86)"/>
+      <use href="#rp-leaf-shape" transform="translate(452 760) rotate(-158) scale(0.8)"/>
+      <use href="#rp-leaf-shape" transform="translate(504 716) rotate(-116) scale(0.72)"/>
+      <use href="#rp-leaf-shape" transform="translate(556 688) rotate(-152) scale(0.64)"/>
+      <use href="#rp-leaf-shape" transform="translate(336 850) rotate(-62) scale(0.7)"/>
+      <use href="#rp-leaf-shape" transform="translate(302 760) rotate(-74) scale(0.56)"/>
+    </g>
+    <g fill="#c76a8e" opacity="0.55">
+      <path d="M330,884 l-10,-8 12,-4 Z"/>
+      <path d="M420,804 l-10,-8 12,-4 Z"/>
+      <path d="M486,730 l-10,-8 12,-4 Z"/>
+    </g>
+    <use href="#rp-bloom" transform="translate(318 836) scale(1.02) rotate(-12)"/>
+    <use href="#rp-bloom" transform="translate(430 726) scale(1.42) rotate(8)"/>
+    <use href="#rp-bloom" transform="translate(552 892) scale(0.86) rotate(24)"/>
+    <use href="#rp-bloom" transform="translate(602 668) scale(0.68) rotate(-8)"/>
+  </g>
+
+  <!-- Right rose vine -->
+  <g>
+    <path d="M1600,820 C1540,730 1490,660 1430,572 C1392,518 1368,478 1364,430" fill="none" stroke="#3e6f84" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1520,714 C1548,690 1572,682 1596,668" fill="none" stroke="#3e6f84" stroke-width="4.5" stroke-linecap="round"/>
+    <g fill="url(#rp-leaf)">
+      <use href="#rp-leaf-shape" transform="translate(1556 770) rotate(158) scale(0.92)"/>
+      <use href="#rp-leaf-shape" transform="translate(1488 660) rotate(196) scale(0.86)"/>
+      <use href="#rp-leaf-shape" transform="translate(1440 578) rotate(148) scale(0.78)"/>
+      <use href="#rp-leaf-shape" transform="translate(1400 506) rotate(190) scale(0.68)"/>
+      <use href="#rp-leaf-shape" transform="translate(1382 452) rotate(140) scale(0.6)"/>
+      <use href="#rp-leaf-shape" transform="translate(1512 690) rotate(78) scale(0.66)"/>
+    </g>
+    <use href="#rp-bloom" transform="translate(1528 802) scale(1.26) rotate(18)"/>
+    <use href="#rp-bloom" transform="translate(1478 622) scale(0.96) rotate(-16)"/>
+    <use href="#rp-bloom" transform="translate(1392 440) scale(1.08) rotate(6)"/>
+    <use href="#rp-bloom" transform="translate(1574 600) scale(0.68) rotate(28)"/>
+  </g>
+
+  <!-- Loose petals drifting -->
+  <g fill="#eb6f92">
+    <use href="#rp-petal" transform="translate(690 690) rotate(142) scale(0.36)" opacity="0.5"/>
+    <use href="#rp-petal" transform="translate(850 820) rotate(62) scale(0.44)" opacity="0.42"/>
+    <use href="#rp-petal" transform="translate(1040 740) rotate(-42) scale(0.4)" opacity="0.36"/>
+    <use href="#rp-petal" transform="translate(1200 880) rotate(118) scale(0.5)" opacity="0.4"/>
+    <use href="#rp-petal" transform="translate(760 520) rotate(-24) scale(0.3)" opacity="0.32"/>
+    <use href="#rp-petal" transform="translate(1120 380) rotate(152) scale(0.3)" opacity="0.3"/>
+    <use href="#rp-petal" transform="translate(920 600) rotate(74) scale(0.34)" opacity="0.34"/>
+    <use href="#rp-petal" transform="translate(1340 860) rotate(-64) scale(0.42)" opacity="0.36"/>
+  </g>
+  <g fill="#c4a7e7" opacity="0.26">
+    <use href="#rp-petal" transform="translate(600 520) rotate(30) scale(0.28)"/>
+    <use href="#rp-petal" transform="translate(1030 930) rotate(90) scale(0.38)"/>
+    <use href="#rp-petal" transform="translate(1280 540) rotate(160) scale(0.28)"/>
+  </g>
+
+  <!-- Rose mist at the base -->
+  <path d="M0,900 C240,876 480,916 760,900 C1040,884 1300,920 1600,894 L1600,1000 L0,1000 Z" fill="url(#rp-mist)"/>
+</svg>

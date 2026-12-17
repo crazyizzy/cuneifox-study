@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="cp-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e9a06e" stop-opacity="0.55"/>
+      <stop offset="0.65" stop-color="#e9b98f" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#e9b98f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cp-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b18a5d"/>
+      <stop offset="1" stop-color="#95805d"/>
+    </linearGradient>
+    <linearGradient id="cp-fern" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c18a62"/>
+      <stop offset="1" stop-color="#a8744d"/>
+    </linearGradient>
+    <linearGradient id="cp-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf5e9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f1e4cf" stop-opacity="0.85"/>
+    </linearGradient>
+    <path id="cp-leaf-a" d="M0,0 C12,-19 34,-23 52,-10 C34,5 14,9 0,0 Z"/>
+    <path id="cp-leaf-b" d="M0,0 C12,16 32,20 50,10 C34,-4 14,-8 0,0 Z"/>
+  </defs>
+
+  <!-- Warm sun wash and geometric sun mark -->
+  <circle cx="1258" cy="206" r="300" fill="url(#cp-sun)"/>
+  <g opacity="0.42">
+    <circle cx="1258" cy="206" r="84" fill="#e2a878" opacity="0.45"/>
+    <circle cx="1258" cy="206" r="116" fill="none" stroke="#c58d62" stroke-width="2.5"/>
+    <circle cx="1258" cy="206" r="148" fill="none" stroke="#c58d62" stroke-width="1.5" stroke-dasharray="2 10" opacity="0.7"/>
+    <g stroke="#c58d62" stroke-width="3" stroke-linecap="round" opacity="0.7">
+      <path d="M1258,52 V16"/>
+      <path d="M1370,90 L1396,64"/>
+      <path d="M1412,206 H1448"/>
+      <path d="M1370,322 L1396,348"/>
+      <path d="M1146,90 L1120,64"/>
+      <path d="M1104,206 H1068"/>
+      <path d="M1146,322 L1120,348"/>
+    </g>
+  </g>
+
+  <!-- Pressed botanical sprig, lower left -->
+  <g opacity="0.42">
+    <path d="M244,1010 C300,918 354,842 432,744" fill="none" stroke="#a5764c" stroke-width="4.5" stroke-linecap="round"/>
+    <g fill="url(#cp-leaf)">
+      <use href="#cp-leaf-a" transform="translate(286 934) rotate(-132) scale(0.86)"/>
+      <use href="#cp-leaf-b" transform="translate(316 898) rotate(-102) scale(0.9)"/>
+      <use href="#cp-leaf-a" transform="translate(338 868) rotate(-140) scale(0.8)"/>
+      <use href="#cp-leaf-b" transform="translate(366 824) rotate(-108) scale(0.82)"/>
+      <use href="#cp-leaf-a" transform="translate(392 786) rotate(-142) scale(0.7)"/>
+      <use href="#cp-leaf-b" transform="translate(418 754) rotate(-100) scale(0.66)"/>
+    </g>
+    <path d="M330,1010 C390,954 462,906 560,860" fill="none" stroke="#b07d54" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="url(#cp-fern)">
+      <use href="#cp-leaf-a" transform="translate(368 974) rotate(-92) scale(0.74)"/>
+      <use href="#cp-leaf-b" transform="translate(414 950) rotate(-70) scale(0.72)"/>
+      <use href="#cp-leaf-a" transform="translate(458 922) rotate(-100) scale(0.66)"/>
+      <use href="#cp-leaf-b" transform="translate(502 898) rotate(-72) scale(0.6)"/>
+      <use href="#cp-leaf-a" transform="translate(542 878) rotate(-104) scale(0.52)"/>
+    </g>
+  </g>
+
+  <!-- Hanging wheat / olive sprig, upper right -->
+  <g opacity="0.26">
+    <path d="M1600,398 C1512,414 1420,452 1338,520" fill="none" stroke="#a5764c" stroke-width="3" stroke-linecap="round"/>
+    <g fill="url(#cp-leaf)">
+      <use href="#cp-leaf-b" transform="translate(1522 418) rotate(28) scale(0.62)"/>
+      <use href="#cp-leaf-a" transform="translate(1474 432) rotate(154) scale(0.6)"/>
+      <use href="#cp-leaf-b" transform="translate(1432 452) rotate(38) scale(0.57)"/>
+      <use href="#cp-leaf-a" transform="translate(1392 476) rotate(160) scale(0.54)"/>
+      <use href="#cp-leaf-b" transform="translate(1358 498) rotate(50) scale(0.5)"/>
+    </g>
+  </g>
+
+  <!-- Embossed wax-seal stamp, lower right -->
+  <g opacity="0.22" transform="translate(1438 842)">
+    <circle r="62" fill="#f6ead6" stroke="#b0794f" stroke-width="3"/>
+    <circle r="48" fill="none" stroke="#b0794f" stroke-width="1.5" stroke-dasharray="3 7"/>
+    <path d="M0,-26 C14,-8 26,2 24,18 C8,28 -8,28 -24,18 C-26,2 -14,-8 0,-26 Z" fill="#c08a5d"/>
+    <path d="M0,-26 V30" stroke="#f6ead6" stroke-width="2.5"/>
+  </g>
+
+  <!-- Deckled paper edge -->
+  <path d="M0,952 C140,938 250,958 390,946 C540,934 650,958 800,946 C950,934 1080,956 1230,944 C1380,932 1500,954 1600,942 L1600,1000 L0,1000 Z" fill="url(#cp-paper)"/>
+  <path d="M0,978 C220,966 430,988 680,974 C930,960 1160,984 1400,970 C1480,966 1550,972 1600,968 L1600,1000 L0,1000 Z" fill="#efe1ca" opacity="0.6"/>
+
+  <!-- Tiny ink flecks -->
+  <g fill="#9a7a55" opacity="0.22">
+    <circle cx="690" cy="300" r="2.4"/>
+    <circle cx="930" cy="160" r="1.8"/>
+    <circle cx="1080" cy="520" r="2"/>
+    <circle cx="820" cy="640" r="1.6"/>
+    <circle cx="1460" cy="590" r="2"/>
+    <circle cx="540" cy="430" r="1.8"/>
+  </g>
+</svg>

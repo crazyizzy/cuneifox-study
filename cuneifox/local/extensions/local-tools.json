@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "local-tools",
+  "name": "Local tools",
+  "description": "Deterministic calculator, clock and unit converter that answer on this device without an AI call.",
+  "kind": "tool-pack",
+  "icon": "calculator",
+  "order": 10,
+  "wired": true,
+  "installed": true,
+  "link_only": false,
+  "toggleable": false,
+  "tools": [
+    "calculator",
+    "clock",
+    "unit_converter"
+  ],
+  "href": null
+}

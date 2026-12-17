@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB05C"/>
+      <stop offset="1" stop-color="#F27C2B"/>
+    </linearGradient>
+  </defs>
+  <text x="600" y="240" text-anchor="middle" font-family="Comfortaa" font-weight="600" font-size="250" letter-spacing="-3" fill="url(#ink)" stroke="#6B3214" stroke-width="10" stroke-linejoin="round" paint-order="stroke">Cuneifox</text>
+</svg>

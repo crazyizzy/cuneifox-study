@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="cl-cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#e6e0f5" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="cl-cloud-pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4fb" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#f3d9ee" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="cl-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ede9f7"/>
+      <stop offset="1" stop-color="#e2deef"/>
+    </linearGradient>
+    <linearGradient id="cl-window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7dc"/>
+      <stop offset="1" stop-color="#ffe6b0"/>
+    </linearGradient>
+    <linearGradient id="cl-cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9e2f6"/>
+    </linearGradient>
+    <pattern id="cl-stripes" width="72" height="80" patternUnits="userSpaceOnUse">
+      <rect width="36" height="80" fill="#ea76cb" opacity="0.72"/>
+      <rect x="36" width="36" height="80" fill="#fff8fb" opacity="0.95"/>
+    </pattern>
+    <g id="cl-cloud-shape">
+      <circle cx="-118" cy="-40" r="64"/>
+      <circle cx="-26" cy="-80" r="92"/>
+      <circle cx="66" cy="-58" r="78"/>
+      <circle cx="138" cy="-28" r="54"/>
+      <rect x="-186" y="-32" width="350" height="70" rx="35"/>
+    </g>
+    <g id="cl-plant">
+      <path d="M0,0 C-6,-46 -28,-70 -52,-84 C-28,-90 2,-74 12,-46 C18,-78 38,-102 64,-112 C46,-84 34,-48 26,-18 C44,-42 66,-52 88,-54 C64,-40 40,-18 30,0 Z" fill="#94d3a2"/>
+      <path d="M-18,0 L18,0 L12,52 L-12,52 Z" fill="#e08a6a"/>
+      <path d="M-20,0 H20 L18,12 H-18 Z" fill="#f2a88c"/>
+    </g>
+  </defs>
+
+  <!-- Pastel clouds -->
+  <use href="#cl-cloud-shape" transform="translate(330 250) scale(0.95)" fill="url(#cl-cloud)" opacity="0.85"/>
+  <use href="#cl-cloud-shape" transform="translate(1450 330) scale(0.8)" fill="url(#cl-cloud-pink)" opacity="0.75"/>
+  <use href="#cl-cloud-shape" transform="translate(920 170) scale(0.5)" fill="url(#cl-cloud)" opacity="0.55"/>
+  <use href="#cl-cloud-shape" transform="translate(680 430) scale(0.4)" fill="url(#cl-cloud-pink)" opacity="0.4"/>
+
+  <!-- Cafe storefront, lower right -->
+  <g>
+    <!-- Facade -->
+    <rect x="1030" y="628" width="570" height="372" fill="url(#cl-wall)"/>
+    <rect x="1030" y="628" width="570" height="372" fill="none" stroke="#c9c4dd" stroke-width="3"/>
+    <!-- Roof trim -->
+    <rect x="1010" y="600" width="590" height="34" rx="8" fill="#c9c4dd"/>
+
+    <!-- Striped awning with scalloped edge -->
+    <path d="M1010,634 H1600 V704 H1010 Z" fill="url(#cl-stripes)"/>
+    <g>
+      <circle cx="1042" cy="704" r="32" fill="#ea76cb" opacity="0.72"/>
+      <circle cx="1106" cy="704" r="32" fill="#fff8fb"/>
+      <circle cx="1170" cy="704" r="32" fill="#ea76cb" opacity="0.72"/>
+      <circle cx="1234" cy="704" r="32" fill="#fff8fb"/>
+      <circle cx="1298" cy="704" r="32" fill="#ea76cb" opacity="0.72"/>
+      <circle cx="1362" cy="704" r="32" fill="#fff8fb"/>
+      <circle cx="1426" cy="704" r="32" fill="#ea76cb" opacity="0.72"/>
+      <circle cx="1490" cy="704" r="32" fill="#fff8fb"/>
+      <circle cx="1554" cy="704" r="32" fill="#ea76cb" opacity="0.72"/>
+    </g>
+    <rect x="1004" y="620" width="596" height="16" rx="8" fill="#b07cd8" opacity="0.35"/>
+
+    <!-- Window with warm light and a peeking cat -->
+    <rect x="1084" y="742" width="282" height="200" rx="16" fill="url(#cl-window)" stroke="#b8b2d1" stroke-width="5"/>
+    <path d="M1225,742 V942 M1084,842 H1366" stroke="#b8b2d1" stroke-width="4"/>
+    <g>
+      <path d="M1236,902 C1236,872 1250,856 1268,856 C1286,856 1300,872 1300,902 Z" fill="#6b6787" opacity="0.55"/>
+      <path d="M1250,862 L1248,840 L1262,852 Z" fill="#6b6787" opacity="0.55"/>
+      <path d="M1286,862 L1290,840 L1274,852 Z" fill="#6b6787" opacity="0.55"/>
+      <circle cx="1282" cy="882" r="28" fill="#6b6787" opacity="0.55"/>
+      <ellipse cx="1272" cy="880" rx="3" ry="4" fill="#fff3d6"/>
+      <ellipse cx="1292" cy="880" rx="3" ry="4" fill="#fff3d6"/>
+    </g>
+    <rect x="1084" y="942" width="282" height="16" rx="6" fill="#c9c4dd"/>
+
+    <!-- Door -->
+    <rect x="1408" y="748" width="132" height="252" rx="12" fill="#e8e2f6" stroke="#b8b2d1" stroke-width="5"/>
+    <rect x="1428" y="772" width="92" height="116" rx="8" fill="url(#cl-window)" stroke="#b8b2d1" stroke-width="4"/>
+    <circle cx="1516" cy="884" r="7" fill="#8839ef"/>
+
+    <!-- Hanging round sign with a coffee cup -->
+    <path d="M1030,704 V764" stroke="#b8b2d1" stroke-width="4"/>
+    <circle cx="1030" cy="794" r="42" fill="#8839ef" opacity="0.88"/>
+    <circle cx="1030" cy="794" r="34" fill="none" stroke="#fff4fb" stroke-width="2.5" stroke-dasharray="2 6"/>
+    <g fill="#fff4fb">
+      <path d="M1009,784 H1044 V804 C1044,814 1037,820 1027,820 C1016,820 1009,814 1009,804 Z"/>
+      <path d="M1044,788 C1058,788 1058,806 1044,806" fill="none" stroke="#fff4fb" stroke-width="4"/>
+      <rect x="1003" y="822" width="48" height="5" rx="2.5"/>
+    </g>
+    <g fill="none" stroke="#fff4fb" stroke-width="3" stroke-linecap="round" opacity="0.8">
+      <path d="M1020,776 C1016,770 1024,766 1020,760"/>
+      <path d="M1034,776 C1030,770 1038,766 1034,760"/>
+    </g>
+
+    <!-- Potted plants -->
+    <use href="#cl-plant" transform="translate(1058 1000) scale(1.05)"/>
+    <use href="#cl-plant" transform="translate(1386 1000) scale(0.92)"/>
+  </g>
+
+  <!-- Coffee cup and croissant, lower left -->
+  <g>
+    <ellipse cx="470" cy="952" rx="210" ry="30" fill="#d6d0e6" opacity="0.6"/>
+    <g>
+      <path d="M584,846 C640,846 640,902 584,902" fill="none" stroke="#b8b2d1" stroke-width="16" stroke-linecap="round"/>
+      <path d="M352,806 H588 V862 C588,904 552,930 470,930 C388,930 352,904 352,862 Z" fill="url(#cl-cup)" stroke="#b8b2d1" stroke-width="5"/>
+      <ellipse cx="470" cy="806" rx="118" ry="22" fill="#b07a52"/>
+      <ellipse cx="470" cy="806" rx="118" ry="22" fill="none" stroke="#b8b2d1" stroke-width="5"/>
+      <ellipse cx="470" cy="804" rx="92" ry="14" fill="#c98e63"/>
+      <path d="M430,804 C448,792 474,796 492,788 C500,796 506,800 508,806" fill="none" stroke="#f4d7b8" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+      <path d="M354,850 C392,862 452,864 494,858 C530,854 560,848 586,840" fill="none" stroke="#cba6f7" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+      <circle cx="470" cy="884" r="9" fill="#ea76cb" opacity="0.7"/>
+      <ellipse cx="470" cy="932" rx="150" ry="22" fill="#f4f1fb" stroke="#c9c4dd" stroke-width="4"/>
+    </g>
+    <!-- Steam -->
+    <g fill="none" stroke="#cba6f7" stroke-width="9" stroke-linecap="round" opacity="0.5">
+      <path d="M424,770 C404,724 448,704 428,654 C416,624 438,600 430,570"/>
+      <path d="M470,760 C450,712 494,690 474,640 C462,610 480,588 472,556"/>
+      <path d="M516,770 C498,730 540,708 522,662 C512,636 528,614 522,588"/>
+    </g>
+    <!-- Croissant on a plate -->
+    <g transform="translate(724 934)">
+      <ellipse cx="0" cy="14" rx="94" ry="20" fill="#f4f1fb" stroke="#c9c4dd" stroke-width="4"/>
+      <path d="M-68,4 C-64,-34 -20,-50 0,-50 C20,-50 64,-34 68,4 C50,-8 34,-10 24,2 C14,-10 -14,-10 -24,2 C-34,-10 -50,-8 -68,4 Z" fill="#e8b26f"/>
+      <path d="M-42,-14 C-36,-34 -18,-42 -8,-42 M42,-14 C36,-34 18,-42 8,-42" fill="none" stroke="#c98e63" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-20,-6 C-16,-22 16,-22 20,-6" fill="none" stroke="#c98e63" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- Little hearts -->
+    <g fill="#ea76cb" opacity="0.5">
+      <path d="M660,700 C660,690 674,688 678,698 C682,688 696,690 696,700 C696,714 678,724 678,724 C678,724 660,714 660,700 Z"/>
+      <path d="M790,760 C790,754 799,753 801,759 C803,753 812,754 812,760 C812,769 801,775 801,775 C801,775 790,769 790,760 Z" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Ground wash under the scene -->
+  <path d="M0,968 C240,948 480,976 760,962 C1040,948 1280,976 1600,954 L1600,1000 L0,1000 Z" fill="#e4dfef" opacity="0.55"/>
+</svg>

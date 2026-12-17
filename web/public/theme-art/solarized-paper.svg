@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <radialGradient id="so-halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8c979" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#e8c979" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#e8c979" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="so-hill-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#268bd2" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#268bd2" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="so-hill-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2aa198" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#2aa198" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="so-hill-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b58900" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#b58900" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Paper sun with geometric rays -->
+  <circle cx="1268" cy="206" r="330" fill="url(#so-halo)"/>
+  <g>
+    <circle cx="1268" cy="206" r="142" fill="none" stroke="#268bd2" stroke-width="2" stroke-dasharray="3 12" opacity="0.32"/>
+    <circle cx="1268" cy="206" r="112" fill="#f0dda6" opacity="0.62"/>
+    <circle cx="1268" cy="206" r="112" fill="none" stroke="#b58900" stroke-width="2.5" opacity="0.36"/>
+    <circle cx="1268" cy="206" r="80" fill="none" stroke="#cb4b16" stroke-width="2" opacity="0.26"/>
+    <circle cx="1268" cy="206" r="52" fill="#e6bf6b" opacity="0.7"/>
+    <circle cx="1268" cy="206" r="24" fill="#cb4b16" opacity="0.36"/>
+    <g stroke-linecap="round">
+      <g stroke="#b58900" stroke-width="3" opacity="0.34">
+        <path d="M1268,44 V8"/>
+        <path d="M1378,82 L1402,56"/>
+        <path d="M1428,206 H1468"/>
+        <path d="M1378,330 L1402,356"/>
+        <path d="M1158,82 L1134,56"/>
+        <path d="M1108,206 H1068"/>
+        <path d="M1158,330 L1134,356"/>
+        <path d="M1448,110 L1484,92" opacity="0.6"/>
+        <path d="M1448,302 L1484,320" opacity="0.6"/>
+        <path d="M1088,110 L1052,92" opacity="0.6"/>
+        <path d="M1088,302 L1052,320" opacity="0.6"/>
+      </g>
+      <g stroke="#268bd2" stroke-width="2" opacity="0.26">
+        <path d="M1318,58 L1336,26"/>
+        <path d="M1400,158 L1434,146"/>
+        <path d="M1400,254 L1434,266"/>
+        <path d="M1218,58 L1200,26"/>
+        <path d="M1136,158 L1102,146"/>
+        <path d="M1136,254 L1102,266"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Concentric paper-sun arcs in the opposite corner -->
+  <g fill="none" stroke="#b58900" opacity="0.14">
+    <circle cx="250" cy="1040" r="300" stroke-width="2.5"/>
+    <circle cx="250" cy="1040" r="360" stroke-width="2"/>
+    <circle cx="250" cy="1040" r="420" stroke-width="1.5" stroke-dasharray="4 10"/>
+  </g>
+
+  <!-- Stationery registration marks -->
+  <g stroke="#586e75" stroke-width="2" opacity="0.24">
+    <path d="M460,150 H488 M474,136 V164"/>
+    <path d="M720,300 H742 M731,289 V311"/>
+    <path d="M1540,560 H1564 M1552,548 V572"/>
+    <path d="M420,620 H444 M432,608 V632"/>
+    <path d="M1000,640 H1022 M1011,629 V651"/>
+  </g>
+  <g fill="#b58900" opacity="0.25">
+    <circle cx="600" cy="240" r="3"/>
+    <circle cx="1120" cy="420" r="2.4"/>
+    <circle cx="520" cy="480" r="2.2"/>
+    <circle cx="1440" cy="700" r="2.4"/>
+  </g>
+
+  <!-- Folded paper planes, drifting -->
+  <g opacity="0.34" transform="translate(-250 -140)">
+    <path d="M760,430 L866,392 L806,454 L790,492 L778,460 Z" fill="#268bd2"/>
+    <path d="M760,430 L806,454 L866,392 Z" fill="#2aa198" opacity="0.6"/>
+    <path d="M742,448 C700,464 670,482 650,508" fill="none" stroke="#268bd2" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <g opacity="0.26" transform="translate(150 104)">
+    <path d="M1096,542 L1172,512 L1128,558 L1112,588 L1104,562 Z" fill="#268bd2"/>
+    <path d="M1096,542 L1128,558 L1172,512 Z" fill="#2aa198" opacity="0.6"/>
+    <path d="M1080,558 C1046,574 1024,592 1008,616" fill="none" stroke="#268bd2" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Layered paper hills along the bottom -->
+  <path d="M0,872 C200,834 380,852 560,886 C760,924 940,868 1140,860 C1340,852 1500,876 1600,858 L1600,1000 L0,1000 Z" fill="url(#so-hill-a)"/>
+  <path d="M0,872 C200,834 380,852 560,886 C760,924 940,868 1140,860 C1340,852 1500,876 1600,858" fill="none" stroke="#268bd2" stroke-width="2.5" opacity="0.26"/>
+  <path d="M0,922 C240,884 460,908 700,938 C940,968 1140,914 1360,900 C1480,892 1550,906 1600,896 L1600,1000 L0,1000 Z" fill="url(#so-hill-b)"/>
+  <path d="M0,922 C240,884 460,908 700,938 C940,968 1140,914 1360,900 C1480,892 1550,906 1600,896" fill="none" stroke="#2aa198" stroke-width="2.5" opacity="0.24"/>
+  <path d="M0,962 C280,940 560,964 860,958 C1160,952 1400,966 1600,950 L1600,1000 L0,1000 Z" fill="url(#so-hill-c)"/>
+  <path d="M0,962 C280,940 560,964 860,958 C1160,952 1400,966 1600,950" fill="none" stroke="#b58900" stroke-width="2" opacity="0.22"/>
+
+  <!-- Hatch marks on the hills -->
+  <g stroke="#586e75" stroke-width="2" opacity="0.16" stroke-linecap="round">
+    <path d="M520,900 L570,886 M540,908 L590,894"/>
+    <path d="M1040,900 L1094,890 M1052,910 L1106,900"/>
+    <path d="M1340,944 L1400,934 M1352,954 L1412,944"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "data-studio",
+  "name": "Data Studio",
+  "description": "Turn CSV, TSV or JSON tables into charts and summary statistics locally — no model calls.",
+  "kind": "feature",
+  "icon": "chart",
+  "order": 20,
+  "wired": false,
+  "installed": false,
+  "link_only": true,
+  "toggleable": false,
+  "tools": [],
+  "href": "/data-studio"
+}

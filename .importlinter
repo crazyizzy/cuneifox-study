@@ -1,0 +1,37 @@
+[importlinter]
+root_package = cuneifox
+
+[importlinter:contract:core-purity]
+name = Core contains values and protocols only
+type = forbidden
+source_modules =
+    cuneifox.core
+forbidden_modules =
+    cuneifox.app
+    cuneifox.api
+    cuneifox.runtime
+    cuneifox.services
+
+[importlinter:contract:no-api-backimports]
+name = Runtime and service layers do not import API adapters
+type = forbidden
+source_modules =
+    cuneifox.runtime
+    cuneifox.services
+    cuneifox.knowledge
+    cuneifox.learning
+    cuneifox.multi_user
+    cuneifox.capabilities
+    cuneifox.agents
+forbidden_modules =
+    cuneifox.api
+ignore_imports =
+    cuneifox.learning.tests.** -> cuneifox.api.**
+
+[importlinter:contract:app-adapter-direction]
+name = Application does not import API adapters
+type = forbidden
+source_modules =
+    cuneifox.app
+forbidden_modules =
+    cuneifox.api

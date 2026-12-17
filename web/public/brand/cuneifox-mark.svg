@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE7C6"/>
+      <stop offset="0.55" stop-color="#F4B77A"/>
+      <stop offset="1" stop-color="#DB8E4E"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FF9E4F"/>
+      <stop offset="1" stop-color="#E96C2B"/>
+    </linearGradient>
+    <clipPath id="headClip">
+      <path d="M256 176 C326 176 380 210 394 264 C404 304 402 340 388 374 C372 412 324 436 256 436 C188 436 140 412 124 374 C110 340 108 304 118 264 C132 210 186 176 256 176 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="28" y="28" width="456" height="456" rx="130" fill="url(#clay)"/>
+  <rect x="28" y="28" width="456" height="456" rx="130" fill="none" stroke="#FFF5E7" stroke-opacity="0.6" stroke-width="10"/>
+  <!-- cuneiform wedge impressions in the clay -->
+  <g fill="#8F4A1D" opacity="0.34">
+    <path d="M74 104 L104 116 L80 122 Z"/>
+    <path d="M104 104 L132 116 L108 122 Z"/>
+    <path d="M72 140 L102 152 L78 158 Z"/>
+    <path d="M438 104 L408 116 L432 122 Z"/>
+    <path d="M408 104 L380 116 L404 122 Z"/>
+    <path d="M440 140 L410 152 L434 158 Z"/>
+    <path d="M196 462 L228 462 L212 476 L198 472 Z"/>
+    <path d="M254 462 L286 462 L270 476 L256 472 Z"/>
+    <path d="M312 462 L344 462 L328 476 L314 472 Z"/>
+  </g>
+  <!-- ears -->
+  <path d="M118 252 L142 92 C144 84 152 80 160 84 L282 176 Z" fill="url(#fur)" stroke="#7C3A17" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M394 252 L370 92 C368 84 360 80 352 84 L230 176 Z" fill="url(#fur)" stroke="#7C3A17" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M152 212 L162 128 C163 122 168 120 173 123 L250 176 Z" fill="#FFE3C7"/>
+  <path d="M360 212 L350 128 C349 122 344 120 339 123 L262 176 Z" fill="#FFE3C7"/>
+  <!-- head -->
+  <path d="M256 176 C326 176 380 210 394 264 C404 304 402 340 388 374 C372 412 324 436 256 436 C188 436 140 412 124 374 C110 340 108 304 118 264 C132 210 186 176 256 176 Z" fill="url(#fur)" stroke="#7C3A17" stroke-width="10"/>
+  <g clip-path="url(#headClip)">
+    <!-- cream cheeks and muzzle -->
+    <ellipse cx="178" cy="356" rx="96" ry="72" fill="#FFF4E7"/>
+    <ellipse cx="334" cy="356" rx="96" ry="72" fill="#FFF4E7"/>
+    <ellipse cx="256" cy="372" rx="76" ry="60" fill="#FFF4E7"/>
+    <!-- cheek fluff -->
+    <path d="M96 330 L128 348 L104 362 L132 376 L98 386 Z" fill="#FFF4E7"/>
+    <path d="M416 330 L384 348 L408 362 L380 376 L414 386 Z" fill="#FFF4E7"/>
+    <!-- blush -->
+    <ellipse cx="164" cy="334" rx="22" ry="12" fill="#FFB59A" opacity="0.65"/>
+    <ellipse cx="348" cy="334" rx="22" ry="12" fill="#FFB59A" opacity="0.65"/>
+    <!-- forehead blaze -->
+    <path d="M256 196 C242 218 240 234 256 252 C272 234 270 218 256 196 Z" fill="#FFF4E7" opacity="0.92"/>
+  </g>
+  <!-- eyes -->
+  <ellipse cx="200" cy="292" rx="18" ry="22" fill="#3B2113"/>
+  <ellipse cx="312" cy="292" rx="18" ry="22" fill="#3B2113"/>
+  <circle cx="194" cy="284" r="6" fill="#FFFFFF"/>
+  <circle cx="306" cy="284" r="6" fill="#FFFFFF"/>
+  <!-- nose and mouth -->
+  <path d="M236 336 C236 328 244 324 256 324 C268 324 276 328 276 336 C276 346 266 352 256 352 C246 352 236 346 236 336 Z" fill="#3B2113"/>
+  <path d="M256 352 L256 366 M256 366 C248 378 236 380 226 372 M256 366 C264 378 276 380 286 372" fill="none" stroke="#5C341C" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="de-coal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a211c"/>
+      <stop offset="1" stop-color="#100d0c"/>
+    </linearGradient>
+    <radialGradient id="de-ember" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb066" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#e06a2e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e06a2e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="de-hearth" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff8a45" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#c25a2a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#c25a2a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="de-smoke" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#a48874" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#a48874" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="de-steam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e8d7c8" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#e8d7c8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hearth warmth pooling low in the scene -->
+  <ellipse cx="1010" cy="940" rx="640" ry="260" fill="url(#de-hearth)"/>
+
+  <!-- Drifting smoke -->
+  <g fill="none" stroke="url(#de-smoke)" stroke-linecap="round">
+    <path d="M760,900 C700,760 800,660 730,520 C680,420 740,330 700,240" stroke-width="70" opacity="0.8"/>
+    <path d="M960,900 C900,780 990,660 940,540 C900,440 970,340 930,210" stroke-width="54" opacity="0.7"/>
+    <path d="M1120,900 C1090,800 1150,700 1110,600 C1080,520 1130,440 1100,350" stroke-width="40" opacity="0.55"/>
+  </g>
+
+  <!-- Kettle warming by the coals -->
+  <g opacity="0.92">
+    <path d="M1196,872 C1182,806 1216,768 1272,768 C1328,768 1362,806 1348,872 Z" fill="#0d0b0a"/>
+    <path d="M1338,828 L1384,800 L1390,812 L1348,848 Z" fill="#0d0b0a"/>
+    <path d="M1228,778 C1234,722 1318,722 1324,778" fill="none" stroke="#0d0b0a" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="1272" cy="768" rx="44" ry="10" fill="#1a1512"/>
+    <circle cx="1272" cy="752" r="10" fill="#1a1512"/>
+    <path d="M1212,872 C1240,884 1304,884 1334,872" fill="none" stroke="#ff9b58" stroke-width="3" opacity="0.4"/>
+    <g fill="none" stroke="url(#de-steam)" stroke-width="8" stroke-linecap="round">
+      <path d="M1382,796 C1370,760 1398,736 1386,700 C1376,672 1396,650 1390,620"/>
+      <path d="M1360,790 C1352,764 1372,744 1364,716"/>
+    </g>
+  </g>
+
+  <!-- Ember bed: stones and glowing coals -->
+  <path d="M0,962 C150,930 320,948 470,932 C640,914 760,940 930,926 C1120,910 1240,944 1420,928 C1500,922 1560,932 1600,926 L1600,1000 L0,1000 Z" fill="url(#de-coal)"/>
+  <g fill="#161211">
+    <path d="M250,956 C272,922 330,914 366,932 C408,924 448,944 452,964 L252,972 Z"/>
+    <path d="M462,948 C502,914 570,918 604,940 C654,932 704,950 716,974 L462,978 Z"/>
+    <path d="M742,934 C790,902 866,906 904,930 C960,922 1020,944 1034,974 L740,982 Z"/>
+    <path d="M1080,944 C1122,912 1196,914 1232,936 C1286,928 1340,950 1352,976 L1080,982 Z"/>
+    <path d="M1402,950 C1442,920 1512,924 1548,946 C1578,940 1596,950 1600,972 L1402,978 Z"/>
+  </g>
+  <!-- Glowing cracks and coals -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M300,950 C332,938 356,948 388,936" stroke="#ff9d5c" stroke-width="3" opacity="0.6"/>
+    <path d="M520,940 C560,926 602,944 640,934" stroke="#ffb066" stroke-width="3.5" opacity="0.7"/>
+    <path d="M800,928 C846,912 894,934 944,922" stroke="#ff8f4c" stroke-width="3" opacity="0.65"/>
+    <path d="M1120,930 C1166,916 1216,936 1260,922" stroke="#ffb066" stroke-width="3.5" opacity="0.6"/>
+    <path d="M1460,938 C1500,926 1540,944 1576,932" stroke="#ff9d5c" stroke-width="3" opacity="0.5"/>
+  </g>
+  <g>
+    <ellipse cx="432" cy="938" rx="26" ry="8" fill="#ff8f4c" opacity="0.45"/>
+    <ellipse cx="710" cy="922" rx="34" ry="10" fill="#ffb066" opacity="0.5"/>
+    <ellipse cx="962" cy="908" rx="30" ry="9" fill="#ff8a45" opacity="0.45"/>
+    <ellipse cx="1320" cy="918" rx="36" ry="10" fill="#ffb066" opacity="0.5"/>
+    <ellipse cx="1540" cy="934" rx="22" ry="7" fill="#ff8f4c" opacity="0.4"/>
+    <ellipse cx="560" cy="920" rx="40" ry="14" fill="url(#de-ember)" opacity="0.7"/>
+    <ellipse cx="880" cy="892" rx="52" ry="18" fill="url(#de-ember)" opacity="0.75"/>
+    <ellipse cx="1150" cy="898" rx="44" ry="16" fill="url(#de-ember)" opacity="0.65"/>
+  </g>
+
+  <!-- Rising sparks -->
+  <g fill="#ffb066">
+    <circle cx="520" cy="820" r="4" opacity="0.75"/>
+    <circle cx="640" cy="700" r="3" opacity="0.6"/>
+    <circle cx="760" cy="560" r="2.6" opacity="0.45"/>
+    <circle cx="688" cy="440" r="2" opacity="0.35"/>
+    <circle cx="850" cy="800" r="4.5" opacity="0.8"/>
+    <circle cx="930" cy="680" r="3.4" opacity="0.55"/>
+    <circle cx="1010" cy="540" r="2.6" opacity="0.42"/>
+    <circle cx="1080" cy="380" r="2" opacity="0.3"/>
+    <circle cx="1180" cy="760" r="4" opacity="0.7"/>
+    <circle cx="1250" cy="620" r="3" opacity="0.5"/>
+    <circle cx="1340" cy="500" r="2.4" opacity="0.36"/>
+    <circle cx="1430" cy="780" r="3.6" opacity="0.55"/>
+    <circle cx="1490" cy="640" r="2.6" opacity="0.38"/>
+    <circle cx="400" cy="700" r="3" opacity="0.45"/>
+    <circle cx="330" cy="860" r="3.6" opacity="0.55"/>
+  </g>
+  <g fill="#ffd9a6">
+    <circle cx="600" cy="760" r="2.2" opacity="0.8"/>
+    <circle cx="800" cy="650" r="2" opacity="0.6"/>
+    <circle cx="980" cy="860" r="2.6" opacity="0.75"/>
+    <circle cx="1100" cy="700" r="2" opacity="0.55"/>
+    <circle cx="1310" cy="840" r="2.4" opacity="0.65"/>
+    <circle cx="1400" cy="620" r="1.8" opacity="0.45"/>
+  </g>
+  <!-- Short spark trails -->
+  <g stroke="#ff9d5c" stroke-width="2" stroke-linecap="round" opacity="0.35">
+    <path d="M690,460 L700,420"/>
+    <path d="M1010,560 L1022,516"/>
+    <path d="M1340,520 L1348,482"/>
+    <path d="M440,760 L444,724"/>
+  </g>
+</svg>

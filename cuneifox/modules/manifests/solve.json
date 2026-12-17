@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "solve",
+  "distribution": "cuneifox-solve",
+  "requires": [],
+  "optional": [],
+  "paths": [
+    "cuneifox/capabilities/solve",
+    "cuneifox/tools/solve_tool.py"
+  ],
+  "capabilities": {
+    "deep_solve": {
+      "class_path": "cuneifox.capabilities.solve.capability:DeepSolveCapability",
+      "config_model": "cuneifox.runtime.request_contracts:DeepSolveRequestConfig",
+      "manifest": {
+        "name": "deep_solve",
+        "description": "Multi-step problem solving driven by the chat agent loop.",
+        "stages": [
+          "responding"
+        ],
+        "tools_used": [
+          "solve_plan",
+          "solve_finish_step",
+          "solve_replan",
+          "rag",
+          "exec",
+          "geogebra_analysis",
+          "reason"
+        ],
+        "cli_aliases": [
+          "solve"
+        ]
+      },
+      "order": 2
+    }
+  },
+  "loops": {
+    "solve": {
+      "class_path": "cuneifox.capabilities.solve.loop:SolveLoopCapability"
+    }
+  },
+  "tools": {
+    "solve_plan": {
+      "class_path": "cuneifox.capabilities.solve.tools:SolvePlanTool",
+      "order": 60
+    },
+    "solve_finish_step": {
+      "class_path": "cuneifox.capabilities.solve.tools:SolveFinishStepTool",
+      "order": 61
+    },
+    "solve_replan": {
+      "class_path": "cuneifox.capabilities.solve.tools:SolveReplanTool",
+      "order": 62
+    }
+  },
+  "routes": [],
+  "commands": [],
+  "navigation": [],
+  "services": [],
+  "requirements": [],
+  "executables": []
+}

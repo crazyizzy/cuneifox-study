@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "calendar",
+  "distribution": "cuneifox-calendar",
+  "requires": [],
+  "optional": [
+    "mastery",
+    "partners"
+  ],
+  "paths": [
+    "cuneifox/services/calendar",
+    "cuneifox/services/cron",
+    "cuneifox/api/routers/calendar.py",
+    "cuneifox/tools/cron_tool.py"
+  ],
+  "capabilities": {},
+  "loops": {},
+  "tools": {
+    "cron": {
+      "class_path": "cuneifox.tools.builtin:CronTool",
+      "order": 24
+    }
+  },
+  "routes": [
+    {
+      "reference": "cuneifox.api.routers.calendar:router",
+      "options": {
+        "prefix": "/api/calendar",
+        "tags": [
+          "calendar"
+        ]
+      },
+      "auth": "learning",
+      "order": 640
+    }
+  ],
+  "commands": [],
+  "navigation": [
+    "/calendar"
+  ],
+  "services": [
+    {
+      "id": "cron",
+      "start": "cuneifox.services.cron.module_service:start_cron",
+      "stop": "cuneifox.services.cron.module_service:stop_cron"
+    }
+  ],
+  "requirements": [
+    "croniter>=6.0.0,<7.0.0",
+    "python-dateutil>=2.9.0,<3.0.0"
+  ],
+  "executables": []
+}

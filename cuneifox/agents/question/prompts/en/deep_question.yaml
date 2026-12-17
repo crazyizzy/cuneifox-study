@@ -1,0 +1,8 @@
+status:
+  topic_required: "Topic is required for custom question generation."
+  parsing_uploaded: "Parsing uploaded exam paper and extracting templates..."
+  parsing_directory: "Loading parsed exam paper and extracting templates..."
+  mimic_needs_paper: "Mimic mode requires either an uploaded PDF or a parsed exam directory."
+  llm_call_failed: "LLM call failed."
+  fast_quiz_writing: "Writing the quiz questions..."
+  fast_quiz_failed: "I couldn't generate a usable quiz. Please try a more specific topic or fewer questions."
