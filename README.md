@@ -27,6 +27,13 @@ Captured from the built-in `synthwave-84` theme. More in
 
 Mobile: [home](docs/screenshots/mobile-home.png) · [Cuneifox Core](docs/screenshots/mobile-core.png)
 
+### Advert
+
+[![Cuneifox advert poster](docs/media/cuneifox-advert-poster.jpg)](docs/media/cuneifox-advert-16x9.mp4)
+
+A 35.5-second silent 16:9 film: the local-first pitch, adaptive Feynman clarity,
+all 22 appearance styles, and the fox companion. [Watch/download the MP4](docs/media/cuneifox-advert-16x9.mp4).
+
 ## Major features
 
 - **Cuneifox Core (local-first tools)** at `/cuneifox`: safe, network-free
