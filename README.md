@@ -249,8 +249,11 @@ expect published downloads or container registries.
 | `scripts/` | Installation, module, Docker and maintenance helpers |
 
 ## License and third-party notices
+## License and third-party notices
 
 Cuneifox is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE).
+Cuneifox builds on upstream **DeepTutor** (`https://github.com/HKUDS/DeepTutor`,
+Apache-2.0), with modifications noted in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 Third-party components, vendored code and their license texts are listed in
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The version is defined in
-[`cuneifox/__version__.py`](cuneifox/__version__.py).
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The version is defined
+in [`cuneifox/__version__.py`](cuneifox/__version__.py).
